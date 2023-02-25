@@ -178,6 +178,85 @@ CPU Timers                                           : #calls|   mean |   total
 --------------------------------------------------------------------------------
                                         Total timers : 1
 ```
-We can see from the example output that we know that APEX has been engaged, due to the APEX header that prints APEX configuration information as a sanity check. Then the regular program output is generated, followed by a performance summary text output. The `Counter` section of the output shows third-person hardware/operating system measurements, and the `CPU Timers` section shows two timers that don't offer a lot of detail. APEX includes a wrapper for the `__libc_start_main()` function that captures the time spent in the whole program, and there is an `APEX MAIN` timer that captures time spent between APEX initialization and finalization (not included in the "Total timers" count.
+We can see from the example output that we know that APEX has been engaged, due to the APEX header that prints APEX configuration information as a sanity check. Then the regular program output is generated, followed by a performance summary text output. The `Counter` section of the output shows third-person hardware/operating system measurements, and the `CPU Timers` section shows two timers that don't offer a lot of detail. APEX includes a wrapper for the `__libc_start_main()` function that captures the time spent in the whole program, and there is an `APEX MAIN` timer that captures time spent between APEX initialization and finalization (not included in the "Total timers" count).
+
+Let's see what happens when we add the `--apex:pthread` flag (as mentioned above, for convenience we can add the flags anywhere after `apex_exec` - we can call `apex_exec --apex:pthread ./build/bin/pthread_c` or `apex_exec ./build/bin/pthread_c --apex:pthread`):
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread ./build/bin/pthread_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 2 working!
+someThread : Thread 3 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+
+Start Date/Time: 25/02/2023 21:47:58
+Elapsed time: 0.10189 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 21
+Available CPU time on rank 0: 2.13969 seconds
+Available CPU time on all ranks: 2.13969 seconds
+
+Counter                                              :  #samp |   mean  |  max
+--------------------------------------------------------------------------------
+                               1 Minute Load average :      1     1.43     1.43
+                                      status:Threads :      1     2.00     2.00
+                                    status:VmData kB :      1 4.16e+05 4.16e+05
+                                     status:VmExe kB :      1     8.00     8.00
+                                     status:VmHWM kB :      1 4.28e+04 4.28e+04
+                                     status:VmLck kB :      1     0.00     0.00
+                                     status:VmLib kB :      1 1.81e+05 1.81e+05
+                                     status:VmPTE kB :      1   476.00   476.00
+                                    status:VmPeak kB :      1 8.56e+05 8.56e+05
+                                     status:VmPin kB :      1     0.00     0.00
+                                     status:VmRSS kB :      1 4.28e+04 4.28e+04
+                                    status:VmSize kB :      1 7.90e+05 7.90e+05
+                                     status:VmStk kB :      1   160.00   160.00
+                                    status:VmSwap kB :      1     0.00     0.00
+                   status:nonvoluntary_ctxt_switches :      1     1.00     1.00
+                      status:voluntary_ctxt_switches :      1    10.00    10.00
+--------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls|   mean |   total
+--------------------------------------------------------------------------------
+                                           APEX MAIN :      1     0.10     0.10
+                     OS Thread: APEX pthread wrapper :     21     0.03     0.71
+                                                 foo :     16     0.03     0.40
+                                          someThread :      4     0.05     0.20
+                   Main Thread: APEX Pthread Wrapper :      1     0.10     0.10
+        int apex_preload_main(int, char **, char **) :      1     0.10     0.10
+                                        pthread_join :      4     0.02     0.07
+                                      pthread_create :     21     0.00     0.00
+                                      pthread_detach :     17     0.00     0.00
+--------------------------------------------------------------------------------
 
 
+--------------------------------------------------------------------------------
+                                        Total timers : 85
+```
