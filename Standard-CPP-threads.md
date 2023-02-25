@@ -753,7 +753,7 @@ An observant user will notice that unlike the C example, the `someFunction` and 
 
 A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `std_thread_inst_cpp` executable. It is the same source code as [std_thread_cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/std_thread.cpp), however it was compiled with compiler instrumentation flags (where supported, see [CMakeLists.txt](https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/CMakeLists.txt#L14-L22)). Running this example without `apex_exec` should give the same output as the `std_thread_cpp` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
 ```
-kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread ./build/bin/std_thread_inst_cpp
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:tasktree ./build/bin/std_thread_inst_cpp
   ___  ______ _______   __
  / _ \ | ___ \  ___\ \ / /
 / /_\ \| |_/ / |__  \ V /
@@ -765,70 +765,71 @@ Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
 C++ Language Standard version : 201402
 Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
 foo : Thread 1 working!
-foo : Thread 2 working!
-foo_detach : Thread 2 working!
 foo_detach : Thread 1 working!
-foo : Thread 4 working!
-foo : Thread 3 working!
-foo : Thread 7 working!
-foo_detach : Thread 4 working!
+foo : Thread 2 working!
 foo_detach : Thread 3 working!
-foo : Thread 5 working!
-foo : Thread 8 working!
+foo : Thread 3 working!
 foo : Thread 6 working!
-foo_detach : Thread 7 working!
-foo_detach : Thread 8 working!
-foo_detach : Thread 5 working!
+foo_detach : Thread 2 working!
+foo : Thread 4 working!
 foo_detach : Thread 6 working!
+foo_detach : Thread 5 working!
+foo_detach : Thread 4 working!
+foo : Thread 8 working!
+foo : Thread 5 working!
+foo_detach : Thread 8 working!
+foo : Thread 7 working!
+foo_detach : Thread 7 working!
 
-Start Date/Time: 26/02/2023 00:06:19
-Elapsed time: 0.123198 seconds
+Start Date/Time: 26/02/2023 00:07:49
+Elapsed time: 0.123135 seconds
 Total processes detected: 1
 HW Threads detected on rank 0: 256
 Worker Threads observed on rank 0: 25
-Available CPU time on rank 0: 3.07994 seconds
-Available CPU time on all ranks: 3.07994 seconds
+Available CPU time on rank 0: 3.07838 seconds
+Available CPU time on all ranks: 3.07838 seconds
 
 Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
 ---------------------------------------------------------------------------------------------------------
+                               1 Minute Load average :      1       1.20       1.20       1.20       0.00
                                       status:Threads :      1       2.00       2.00       2.00       0.00
                                     status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
                                      status:VmExe kB :      1      32.00      32.00      32.00       0.00
-                                     status:VmHWM kB :      1   4.26e+04   4.26e+04   4.26e+04       0.00
+                                     status:VmHWM kB :      1   4.20e+04   4.20e+04   4.20e+04       0.00
                                      status:VmLck kB :      1       0.00       0.00       0.00       0.00
                                      status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
-                                     status:VmPTE kB :      1     492.00     492.00     492.00       0.00
+                                     status:VmPTE kB :      1     496.00     496.00     496.00       0.00
                                     status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
                                      status:VmPin kB :      1       0.00       0.00       0.00       0.00
-                                     status:VmRSS kB :      1   4.26e+04   4.26e+04   4.26e+04       0.00
+                                     status:VmRSS kB :      1   4.20e+04   4.20e+04   4.20e+04       0.00
                                     status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
                                      status:VmStk kB :      1     160.00     160.00     160.00       0.00
                                     status:VmSwap kB :      1       0.00       0.00       0.00       0.00
                    status:nonvoluntary_ctxt_switches :      1       1.00       1.00       1.00       0.00
-                      status:voluntary_ctxt_switches :      1      11.00      11.00      11.00       0.00
+                      status:voluntary_ctxt_switches :      1       8.00       8.00       8.00       0.00
 ---------------------------------------------------------------------------------------------------------
 
 CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
 --------------------------------------------------------------------------------------------------------------------------------
                                            APEX MAIN :      1        0        1       0.12       0.12       0.12   100.0   100.0
-                     OS Thread: APEX pthread wrapper :     25        0       24       0.06       1.38       0.06    44.7    46.6
+                     OS Thread: APEX pthread wrapper :     25        0       24       0.06       1.38       0.06    44.8    46.7
                        execute_native_thread_routine :     25        8       25       0.04       1.02       0.04    33.0    33.0
-                                        pthread_join :     16        0        8       0.03       0.46       0.06    15.0    47.0
+                                        pthread_join :     16        0        8       0.03       0.46       0.06    15.1    47.2
 std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.05       0.36       0.05    11.8    42.0
-std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.05       0.36       0.05    11.7    42.0
-std::call_once<void (std::__future_base::_State_bas… :      8        0        7       0.05       0.36       0.05    11.7    42.0
+std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.05       0.36       0.05    11.8    42.0
+std::call_once<void (std::__future_base::_State_bas… :      8        0        7       0.05       0.36       0.05    11.8    42.0
 std::__future_base::_State_baseV2::_M_do_set(std::f… :      8        0        7       0.05       0.36       0.05    11.7    41.9
 std::_Function_handler<std::unique_ptr<std::__futur… :      8        0        7       0.05       0.36       0.05    11.7    41.9
 std::__future_base::_Task_setter<std::unique_ptr<st… :      8        0        7       0.05       0.36       0.05    11.7    41.9
                                             foo(int) :      8        0        7       0.05       0.36       0.05    11.7    41.9
 std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.05       0.36       0.05    11.7    41.9
                                      foo_detach(int) :      8        0        7       0.05       0.36       0.05    11.7    41.9
-std::thread::_State_impl<std::thread::_Invoker<std:… :      8        8        8       0.02       0.17       0.02     5.5    17.1
-                                     someThread(int) :      8        8        8       0.02       0.17       0.02     5.5    17.1
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        8        8       0.02       0.17       0.02     5.5    17.2
+                                     someThread(int) :      8        8        8       0.02       0.17       0.02     5.5    17.2
                    Main Thread: APEX Pthread Wrapper :      1        0        1       0.12       0.12       0.12     4.0   100.0
         int apex_preload_main(int, char **, char **) :      1        0        1       0.12       0.12       0.12     4.0    99.9
                                                 main :      1        0        1       0.12       0.12       0.12     4.0    99.9
-                                      pthread_create :     25        0        9       0.00       0.01       0.00     0.2     0.7
+                                      pthread_create :     25        0        9       0.00       0.01       0.00     0.2     0.6
 std::future<std::result_of<std::decay<int (&)(int)>… :      8        0        7       0.00       0.00       0.00     0.1     0.4
 std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.00       0.00       0.00     0.1     0.3
 std::__cxx11::basic_string<char, std::char_traits<c… :     57        0       27       0.00       0.00       0.00     0.0     0.0
@@ -843,8 +844,8 @@ std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        
 std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.00       0.00       0.00     0.0     0.0
                                       pthread_detach :      9        0        8       0.00       0.00       0.00     0.0     0.0
 std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.00       0.00       0.00     0.0     0.0
-        std::__future_base::_Result<int>::~_Result() :      8        0        7       0.00       0.00       0.00     0.0     0.0
 std::_Function_base::_Base_manager<std::__future_ba… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+        std::__future_base::_Result<int>::~_Result() :      8        0        7       0.00       0.00       0.00     0.0     0.0
 std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        7       0.00       0.00       0.00     0.0     0.0
 std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        7       0.00       0.00       0.00     0.0     0.0
 --------------------------------------------------------------------------------------------------------------------------------
@@ -852,8 +853,72 @@ std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        
 
 --------------------------------------------------------------------------------------------------------------------------------
                                         Total timers : 470
+Writing: .//apex_tasktree.csv
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --ascii --dot
+Reading tasktree...
+Read 50 rows
+Found 0 ranks, with max graph node index of 49 and depth of 20
+building common tree...
+Rank 0 ...
+1-> 0.123 - 100.000% [1] {min=0.123, max=0.123, mean=0.123, threads=1} APEX MAIN
+1 |-> 0.123 - 99.962% [1] {min=0.123, max=0.123, mean=0.123, threads=1} Main Thread: APEX Pthread Wrapper
+1 | |-> 0.123 - 99.871% [1] {min=0.123, max=0.123, mean=0.123, threads=1} int apex_preload_main(int, char **, char **)
+1 | | |-> 0.123 - 99.864% [1] {min=0.123, max=0.123, mean=0.123, threads=1} main
+1 | | | |-> 0.102 - 82.609% [8] {min=0.102, max=0.102, mean=0.013, threads=1} pthread_join
+1 | | | |-> 0.001 - 0.857% [8] {min=0.001, max=0.001, mean=0.000, threads=1} pthread_create
+1 | | | | |-> 0.533 - 432.802% [8] {min=0.533, max=0.533, mean=0.067, threads=8} OS Thread: APEX pthread wrapper
+1 | | | | | |-> 0.363 - 294.949% [8] {min=0.363, max=0.363, mean=0.045, threads=8} pthread_join
+1 | | | | | |-> 0.170 - 137.732% [8] {min=0.170, max=0.170, mean=0.021, threads=8} execute_native_thread_routine
+1 | | | | | | |-> 0.169 - 137.636% [8] {min=0.169, max=0.169, mean=0.021, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<int (*)(int), unsigned long> > >::_M_run()
+1 | | | | | | | |-> 0.169 - 137.577% [8] {min=0.169, max=0.169, mean=0.021, threads=8} someThread(int)
+1 | | | | | | | | |-> 0.004 - 3.042% [8] {min=0.004, max=0.004, mean=0.000, threads=8} std::future<std::result_of<std::decay<int (&)(int)>::type (std::decay<int>::type)>::type> std::async<int (&)(int), int>(std::launch, int (&)(int), int&&)
+1 | | | | | | | | | |-> 0.003 - 2.316% [8] {min=0.003, max=0.003, mean=0.000, threads=8} std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::_Async_state_impl(std::thread::_Invoker<std::tuple<int (*)(int), int> >&&)
+1 | | | | | | | | | | |-> 0.003 - 2.226% [8] {min=0.003, max=0.003, mean=0.000, threads=8} pthread_create
+1 | | | | | | | | | | | |-> 0.362 - 294.169% [8] {min=0.362, max=0.362, mean=0.045, threads=8} OS Thread: APEX pthread wrapper
+1 | | | | | | | | | | | | |-> 0.362 - 294.067% [8] {min=0.362, max=0.362, mean=0.045, threads=8} execute_native_thread_routine
+1 | | | | | | | | | | | | | |-> 0.362 - 293.977% [8] {min=0.362, max=0.362, mean=0.045, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::_Async_state_impl(std::thread::_Invoker<std::tuple<int (*)(int), int> >&&)::{lambda()#1}> > >::_M_run()
+1 | | | | | | | | | | | | | | |-> 0.362 - 293.930% [8] {min=0.362, max=0.362, mean=0.045, threads=8} std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::_Async_state_impl(std::thread::_Invoker<std::tuple<int (*)(int), int> >&&)::{lambda()#1}::operator()() const
+1 | | | | | | | | | | | | | | | |-> 0.362 - 293.819% [8] {min=0.362, max=0.362, mean=0.045, threads=8} std::call_once<void (std::__future_base::_State_baseV2::*)(std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*, bool*), std::__future_base::_State_baseV2*, std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*, bool*>(std::once_flag&, void (std::__future_base::_State_baseV2::*&&)(std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*, bool*), std::__future_base::_State_baseV2*&&, std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*&&, bool*&&)::{lambda()#2}::__invoke()
+1 | | | | | | | | | | | | | | | | |-> 0.361 - 293.417% [8] {min=0.361, max=0.361, mean=0.045, threads=8} std::__future_base::_State_baseV2::_M_do_set(std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*, bool*)
+1 | | | | | | | | | | | | | | | | | |-> 0.361 - 293.371% [8] {min=0.361, max=0.361, mean=0.045, threads=8} std::_Function_handler<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> (), std::__future_base::_Task_setter<std::unique_ptr<std::__future_base::_Result<int>, std::__future_base::_Result_base::_Deleter>, std::thread::_Invoker<std::tuple<int (*)(int), int> >, int> >::_M_invoke(std::_Any_data const&)
+1 | | | | | | | | | | | | | | | | | | |-> 0.361 - 293.328% [8] {min=0.361, max=0.361, mean=0.045, threads=8} std::__future_base::_Task_setter<std::unique_ptr<std::__future_base::_Result<int>, std::__future_base::_Result_base::_Deleter>, std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::operator()() const
+1 | | | | | | | | | | | | | | | | | | | |-> 0.361 - 293.266% [8] {min=0.361, max=0.361, mean=0.045, threads=8} foo(int)
+1 | | | | | | | | | | | | | | | |-> 0.000 - 0.006% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::_Function_base::_Base_manager<std::__future_base::_Task_setter<std::unique_ptr<std::__future_base::_Result<int>, std::__future_base::_Result_base::_Deleter>, std::thread::_Invoker<std::tuple<int (*)(int), int> >, int> >::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+1 | | | | | | | | | | | | | |-> 0.000 - 0.010% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::_Async_state_impl(std::thread::_Invoker<std::tuple<int (*)(int), int> >&&)::{lambda()#1}> > >::~_State_impl()
+1 | | | | | | | | | |-> 0.000 - 0.006% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::_Sp_counted_ptr_inplace<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>, std::allocator<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int> >, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
+1 | | | | | | | | |-> 0.003 - 2.100% [8] {min=0.003, max=0.003, mean=0.000, threads=8} pthread_create
+1 | | | | | | | | | |-> 0.361 - 293.385% [8] {min=0.361, max=0.361, mean=0.045, threads=8} OS Thread: APEX pthread wrapper
+1 | | | | | | | | | | |-> 0.361 - 293.291% [8] {min=0.361, max=0.361, mean=0.045, threads=8} execute_native_thread_routine
+1 | | | | | | | | | | | |-> 0.361 - 293.079% [8] {min=0.361, max=0.361, mean=0.045, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> > >::_M_run()
+1 | | | | | | | | | | | | |-> 0.361 - 293.020% [8] {min=0.361, max=0.361, mean=0.045, threads=8} foo_detach(int)
+1 | | | | | | | | | | | |-> 0.000 - 0.009% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> > >::~_State_impl()
+1 | | | | | | | | |-> 0.000 - 0.207% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::__basic_future<int>::_M_get_result() const
+1 | | | | | | | | | |-> 0.000 - 0.140% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::__future_base::_Async_state_commonV2::_M_complete_async()
+1 | | | | | | | | | | |-> 0.000 - 0.035% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::call_once<void (std::thread::*)(), std::thread*>(std::once_flag&, void (std::thread::*&&)(), std::thread*&&)::{lambda()#2}::__invoke()
+1 | | | | | | | | |-> 0.000 - 0.112% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::_Sp_counted_ptr_inplace<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>, std::allocator<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int> >, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
+1 | | | | | | | | | |-> 0.000 - 0.080% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>::~_Async_state_impl()
+1 | | | | | | | | | | |-> 0.000 - 0.043% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::__future_base::_Result<int>::_M_destroy()
+1 | | | | | | | | | | | |-> 0.000 - 0.006% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::__future_base::_Result<int>::~_Result()
+1 | | | | | | | | |-> 0.000 - 0.006% [8] {min=0.000, max=0.000, mean=0.000, threads=8} pthread_detach
+1 | | | | | | | | |-> 0.000 - 0.003% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::_Sp_counted_ptr_inplace<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int>, std::allocator<std::__future_base::_Async_state_impl<std::thread::_Invoker<std::tuple<int (*)(int), int> >, int> >, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
+1 | | | | | | |-> 0.000 - 0.007% [8] {min=0.000, max=0.000, mean=0.000, threads=8} std::thread::_State_impl<std::thread::_Invoker<std::tuple<int (*)(int), unsigned long> > >::~_State_impl()
+1 |-> 0.000 - 0.286% [57] {min=0.000, max=0.000, mean=0.000, threads=27} std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long)
+1 | |-> 0.000 - 0.018% [26] {min=0.000, max=0.000, mean=0.000, threads=26} std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+1 |-> 0.000 - 0.123% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_create
+1 | |-> 0.123 - 99.904% [1] {min=0.123, max=0.123, mean=0.123, threads=1} OS Thread: APEX pthread wrapper
+1 | | |-> 0.123 - 99.861% [1] {min=0.123, max=0.123, mean=0.123, threads=1} execute_native_thread_routine
+1 | | | |-> 0.000 - 0.005% [4] {min=0.000, max=0.000, mean=0.000, threads=1} std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+1 |-> 0.000 - 0.027% [72] {min=0.000, max=0.000, mean=0.000, threads=1} std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+1 |-> 0.000 - 0.001% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_detach
+51 total graph nodes
+
+Task tree also written to tasktree.txt.
+Computing new stats...
+Building dot file
+done.
 ```
 
+![DOT task graph of apex_std_thread_cpp example](figures/apex_std_thread_cpp.dot.svg)
 
 
 
