@@ -34,6 +34,76 @@ foo : Thread 3 working!
 ```
 As you can see, there isn't a lot going on, just a main function that spawns 4 threads, and each of those 4 treads will spawn 4 more threads, and detach from them. That means the parent thread considers these tasks "fire and forget" tasks, and will not wait for them to finish or expect a return value.
 
+APEX includes a program called `apex_exec`, which is a convenience bash script for preloading the APEX libraries and dependencies, as well as setting any necessary environment variables to control APEX. To see all the options possible with `apex_exec`, run it without arguments or with the `--apex:help` flag:
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec
+
+Usage:
+apex_exec <APEX options> executable <executable options>
+
+where APEX options are zero or more of:
+    --apex:help                   show this usage message
+    --apex:debug                  run with APEX in debugger
+    --apex:verbose                enable verbose list of APEX environment variables
+    --apex:screen                 enable screen text output (on by default)
+    --apex:quiet                  disable screen text output
+    --apex:csv                    enable csv text output
+    --apex:tau                    enable tau profile output
+    --apex:taskgraph              enable taskgraph output
+                                  (graphviz required for post-processing)
+    --apex:tasktree               enable tasktree output
+                                  (graphviz required for post-processing)
+    --apex:throttle               throttle short-lived timers to reduce overhead (default: off)
+    --apex:throttle_calls <value> minimum number of calls before throttling (default: 1000)
+    --apex:throttle_per <value>   minimum timer duration in microseconds (default: 10)
+    --apex:otf2                   enable OTF2 trace output
+    --apex:otf2path <value>       specify location of OTF2 archive
+                                  (default: ./OTF2_archive)
+    --apex:otf2name <value>       specify name of OTF2 file (default: APEX)
+    --apex:gtrace                 enable Google Trace Events output (deprecated)
+    --apex:pftrace                enable Perfetto Trace output
+    --apex:scatter                enable scatterplot output
+                                  (python required for post-processing)
+    --apex:openacc                enable OpenACC support
+    --apex:kokkos                 enable Kokkos support
+    --apex:kokkos_tuning          enable Kokkos runtime autotuning support
+    --apex:kokkos_fence           enable Kokkos fences for async kernels
+    --apex:raja                   enable RAJA support
+    --apex:pthread                enable pthread wrapper support
+    --apex:gpu_memory             enable CPU memory wrapper support
+    --apex:cpu_memory             enable GPU memory wrapper support
+    --apex:untied                 enable tasks to migrate cores/OS threads
+                                  during execution (not compatible with trace output)
+    --apex:cuda                   enable CUDA/CUPTI measurement (default: off)
+    --apex:cuda_counters          enable CUDA/CUPTI counter support (default: off)
+    --apex:cuda_driver            enable CUDA driver API callbacks (default: off)
+    --apex:cuda_details           enable per-kernel statistics where available (default: off)
+    --apex:hip                    enable HIP/ROCTracer measurement (default: off)
+    --apex:hip_metrics            enable HIP/ROCProfiler metric support (default: off)
+    --apex:hip_counters           enable HIP/ROCTracer counter support (default: off)
+    --apex:hip_driver             enable HIP/ROCTracer KSA driver API callbacks (default: off)
+    --apex:hip_details            enable per-kernel statistics where available (default: off)
+    --apex:monitor_gpu            enable GPU monitoring services (CUDA NVML, ROCm SMI)
+    --apex:level0                 enable OneAPI Level0 measurement (default: off)
+    --apex:cpuinfo                enable sampling of /proc/cpuinfo (Linux only)
+    --apex:meminfo                enable sampling of /proc/meminfo (Linux only)
+    --apex:net                    enable sampling of /proc/net/dev (Linux only)
+    --apex:status                 enable sampling of /proc/self/status (Linux only)
+    --apex:io                     enable sampling of /proc/self/io (Linux only)
+    --apex:period <value>         specify frequency of OS/HW sampling
+    --apex:ompt                   enable OpenMP profiling (requires runtime support)
+    --apex:ompt_simple            only enable OpenMP Tools required events
+    --apex:ompt_details           enable all OpenMP Tools events
+    --apex:source                 resolve function, file and line info for address lookups with binutils
+                                  (default: function only)
+    --apex:preload <lib>          extra libraries to load with LD_PRELOAD _before_ APEX libraries
+                                  (LD_PRELOAD value is added _after_ APEX libraries)
+    --apex:postprocess            run post-process scripts (graphviz, python) on output data after exit
+```
+
+As you can see, there are quite a lot of flags/options, and not all of them are relevant to our example or our platform. But we will explore a few of them in this example. The APEX flags are all prefixed with `apex:` to distinguish them from application flags, and can be added anywhere on the command line after `apex_exec` - they will be consumed by the script and not passed to the executable.
+
 Let's see what happens when we run with `apex_exec`:
 ```
 kehuck1@uan01:~/src/apex-tutorial> which apex_exec
@@ -80,31 +150,34 @@ Available CPU time on all ranks: 0.10214 seconds
 
 Counter                                              :  #samp |   mean  |  max
 --------------------------------------------------------------------------------
-                               1 Minute Load average :      1     4.73     4.73 
-                                      status:Threads :      1     2.00     2.00 
-                                    status:VmData kB :      1 4.16e+05 4.16e+05 
-                                     status:VmExe kB :      1     8.00     8.00 
-                                     status:VmHWM kB :      1 4.24e+04 4.24e+04 
-                                     status:VmLck kB :      1     0.00     0.00 
-                                     status:VmLib kB :      1 1.81e+05 1.81e+05 
-                                     status:VmPTE kB :      1   484.00   484.00 
-                                    status:VmPeak kB :      1 8.56e+05 8.56e+05 
-                                     status:VmPin kB :      1     0.00     0.00 
-                                     status:VmRSS kB :      1 4.24e+04 4.24e+04 
-                                    status:VmSize kB :      1 7.90e+05 7.90e+05 
-                                     status:VmStk kB :      1   160.00   160.00 
-                                    status:VmSwap kB :      1     0.00     0.00 
-                   status:nonvoluntary_ctxt_switches :      1     2.00     2.00 
-                      status:voluntary_ctxt_switches :      1    51.00    51.00 
+                               1 Minute Load average :      1     4.73     4.73
+                                      status:Threads :      1     2.00     2.00
+                                    status:VmData kB :      1 4.16e+05 4.16e+05
+                                     status:VmExe kB :      1     8.00     8.00
+                                     status:VmHWM kB :      1 4.24e+04 4.24e+04
+                                     status:VmLck kB :      1     0.00     0.00
+                                     status:VmLib kB :      1 1.81e+05 1.81e+05
+                                     status:VmPTE kB :      1   484.00   484.00
+                                    status:VmPeak kB :      1 8.56e+05 8.56e+05
+                                     status:VmPin kB :      1     0.00     0.00
+                                     status:VmRSS kB :      1 4.24e+04 4.24e+04
+                                    status:VmSize kB :      1 7.90e+05 7.90e+05
+                                     status:VmStk kB :      1   160.00   160.00
+                                    status:VmSwap kB :      1     0.00     0.00
+                   status:nonvoluntary_ctxt_switches :      1     2.00     2.00
+                      status:voluntary_ctxt_switches :      1    51.00    51.00
 --------------------------------------------------------------------------------
 
 CPU Timers                                           : #calls|   mean |   total
 --------------------------------------------------------------------------------
-                                           APEX MAIN :      1     0.10     0.10 
-        int apex_preload_main(int, char **, char **) :      1     0.10     0.10 
+                                           APEX MAIN :      1     0.10     0.10
+        int apex_preload_main(int, char **, char **) :      1     0.10     0.10
 --------------------------------------------------------------------------------
 
 
 --------------------------------------------------------------------------------
                                         Total timers : 1
 ```
+We can see from the example output that we know that APEX has been engaged, due to the APEX header that prints APEX configuration information as a sanity check. Then the regular program output is generated, followed by a performance summary text output. The `Counter` section of the output shows third-person hardware/operating system measurements, and the `CPU Timers` section shows two timers that don't offer a lot of detail. APEX includes a wrapper for the `__libc_start_main()` function that captures the time spent in the whole program, and there is an `APEX MAIN` timer that captures time spent between APEX initialization and finalization (not included in the "Total timers" count.
+
+
