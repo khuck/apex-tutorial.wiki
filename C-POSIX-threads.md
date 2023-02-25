@@ -570,3 +570,7 @@ After opening the trace you should see all threads from the execution, and when 
 ![Perfetto main window](figures/perfetto_pthread_c.png)
 
 ## `pthread_c` example with APEX instrumentation
+
+While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation (see Reference Manual, C API)[http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/apex_8h.html]. In the meantime, let's look at the source code for the `apex_pthread_c` program to see what has been added:
+
+https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/apex_pthread.c#L1-L74
