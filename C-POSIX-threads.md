@@ -5,3 +5,7 @@ The following example will introduce APEX using C POSIX threads.
 This example will use the following programs:
  * [pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c)
  * [apex_pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c)
+
+## Running the simple example
+
+To begin, we'll run just the simple `pthread_c` executable:
