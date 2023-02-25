@@ -568,3 +568,5 @@ Open the URL, and load the trace from your local computer:
 ![Perfetto main window](figures/perfetto_intro.png)
 After opening the trace you should see all threads from the execution, and when selecting on a thread you should see the flow event tracing it back to the function call that created it:
 ![Perfetto main window](figures/perfetto_pthread_c.png)
+
+## `pthread_c` example with APEX instrumentation
