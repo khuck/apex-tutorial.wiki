@@ -775,3 +775,86 @@ done.
 ![DOT task graph of apex_pthread_c example](figures/apex_pthread_c.dot.svg)
 
 An observant user will notice that the `someFunction` and `foo` functions were captured twice - once by the instrumentation and once by the `pthread_create` wrapper.
+
+A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `pthread_inst_c` executable. It is the same source code as [pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c), however it was compiled with compiler instrumentation flags (where supported). Running this example without `apex_exec` should give the same output as the `pthread_c` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:tasktree ./build/bin/pthread_inst_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 2 working!
+someThread : Thread 3 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+
+Start Date/Time: 25/02/2023 23:20:47
+Elapsed time: 0.101867 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 21
+Available CPU time on rank 0: 2.13921 seconds
+Available CPU time on all ranks: 2.13921 seconds
+
+Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
+---------------------------------------------------------------------------------------------------------
+                               1 Minute Load average :      1       1.52       1.52       1.52       0.00
+                                      status:Threads :      1       2.00       2.00       2.00       0.00
+                                    status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
+                                     status:VmExe kB :      1       8.00       8.00       8.00       0.00
+                                     status:VmHWM kB :      1   4.25e+04   4.25e+04   4.25e+04       0.00
+                                     status:VmLck kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
+                                     status:VmPTE kB :      1     492.00     492.00     492.00       0.00
+                                    status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
+                                     status:VmPin kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmRSS kB :      1   4.25e+04   4.25e+04   4.25e+04       0.00
+                                    status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
+                                     status:VmStk kB :      1     160.00     160.00     160.00       0.00
+                                    status:VmSwap kB :      1       0.00       0.00       0.00       0.00
+                   status:nonvoluntary_ctxt_switches :      1       1.00       1.00       1.00       0.00
+                      status:voluntary_ctxt_switches :      1       7.00       7.00       7.00       0.00
+---------------------------------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
+--------------------------------------------------------------------------------------------------------------------------------
+                                           APEX MAIN :      1        0        1       0.10       0.10       0.10   100.0   100.0
+                                                 foo :     32        0       16       0.03       0.80       0.05    37.6    49.4
+                     OS Thread: APEX pthread wrapper :     21        0       20       0.03       0.71       0.04    33.1    34.8
+                                              doWork :     27        0       21       0.02       0.63       0.03    29.6    29.6
+                                          someThread :      8        0        4       0.05       0.41       0.10    19.0   100.0
+                   Main Thread: APEX Pthread Wrapper :      1        0        1       0.10       0.10       0.10     4.8   100.0
+        int apex_preload_main(int, char **, char **) :      1        0        1       0.10       0.10       0.10     4.8    99.9
+                                                main :      1        0        1       0.10       0.10       0.10     4.8    99.9
+                                        pthread_join :      4        0        1       0.02       0.07       0.07     3.3    69.7
+                                      pthread_create :     21        0        5       0.00       0.00       0.00     0.1     0.6
+                                      pthread_detach :     17        0        4       0.00       0.00       0.00     0.0     0.0
+--------------------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------------------
+                                        Total timers : 133
+Writing: .//apex_tasktree.csv
+```
