@@ -926,3 +926,101 @@ The final example with std::threads uses the APEX C++ api to include task depend
 
 [apex_deps_std_thread.cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/apex_deps_std_thread.cpp)
 
+In this example, we see that the thread functions now include an extra parameter, the parent APEX `std::shared_ptr<apex::task_wrapper>` object. APEX takes advantage of `shared_ptr` objects to make sure variables aren't referenced after they go out of scope. In this case, we are passing the parent task in to the `apex::scoped_timer` call in order to track the dependency. Fortunately, for many other runtime models this dependency tracking is done automatically. When we run the example, we'll see that the task dependencies are captured without the POSIX wrappers.
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:tasktree ./build/bin/apex_deps_std_thread_cpp
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+foo : Thread 1 working!
+foo : Thread 4 working!
+foo_detach : Thread 4 working!
+foo_detach : Thread 1 working!
+foo : Thread 3 working!
+foo_detach : Thread 3 working!
+foo_detach : Thread 2 working!
+foo : Thread 2 working!
+foo_detach : Thread 7 working!
+foo : Thread 7 working!
+foo : Thread 6 working!
+foo : Thread 5 working!
+foo : Thread 8 working!
+foo_detach : Thread 5 working!
+foo_detach : Thread 8 working!
+foo_detach : Thread 6 working!
+
+Start Date/Time: 26/02/2023 00:19:54
+Elapsed time: 0.123356 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 25
+Available CPU time on rank 0: 3.08389 seconds
+Available CPU time on all ranks: 3.08389 seconds
+
+Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
+---------------------------------------------------------------------------------------------------------
+                               1 Minute Load average :      1       1.48       1.48       1.48       0.00
+                                      status:Threads :      1       2.00       2.00       2.00       0.00
+                                    status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
+                                     status:VmExe kB :      1      40.00      40.00      40.00       0.00
+                                     status:VmHWM kB :      1   4.30e+04   4.30e+04   4.30e+04       0.00
+                                     status:VmLck kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
+                                     status:VmPTE kB :      1     480.00     480.00     480.00       0.00
+                                    status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
+                                     status:VmPin kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmRSS kB :      1   4.30e+04   4.30e+04   4.30e+04       0.00
+                                    status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
+                                     status:VmStk kB :      1     160.00     160.00     160.00       0.00
+                                    status:VmSwap kB :      1       0.00       0.00       0.00       0.00
+                   status:nonvoluntary_ctxt_switches :      1       2.00       2.00       2.00       0.00
+                      status:voluntary_ctxt_switches :      1       8.00       8.00       8.00       0.00
+---------------------------------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
+--------------------------------------------------------------------------------------------------------------------------------
+                                           APEX MAIN :      1        0        1       0.12       0.12       0.12   100.0   100.0
+                                              doWork :     34        0       10       0.03       0.90       0.09    29.3    73.2
+                                                 foo :      8        0        1       0.05       0.36       0.36    11.7   -n/a-
+                                          foo_detach :      8        0        1       0.05       0.36       0.36    11.7   -n/a-
+        int apex_preload_main(int, char **, char **) :      1        0        1       0.12       0.12       0.12     4.0    99.9
+                                          someThread :      1        7        7       0.09       0.09       0.01     2.9    10.3
+                                                main :      1        1        1       0.02       0.02       0.02     0.7    17.7
+--------------------------------------------------------------------------------------------------------------------------------
+
+                                           APEX Idle :                           1.22    39.7
+
+--------------------------------------------------------------------------------------------------------------------------------
+                                        Total timers : 53
+Writing: .//apex_tasktree.csv
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --ascii --dot
+Reading tasktree...
+Read 10 rows
+Found 0 ranks, with max graph node index of 9 and depth of 5
+building common tree...
+Rank 0 ...
+1-> 0.123 - 100.000% [1] {min=0.123, max=0.123, mean=0.123, threads=1} APEX MAIN
+1 |-> 0.123 - 99.932% [1] {min=0.123, max=0.123, mean=0.123, threads=1} int apex_preload_main(int, char **, char **)
+1 | |-> 0.022 - 17.692% [1] {min=0.022, max=0.022, mean=0.022, threads=1} main
+1 | | |-> 0.089 - 71.864% [1] {min=0.089, max=0.089, mean=0.089, threads=8} someThread
+1 | | | |-> 0.362 - 293.609% [8] {min=0.362, max=0.362, mean=0.045, threads=1} foo
+1 | | | | |-> 0.361 - 292.383% [8] {min=0.361, max=0.361, mean=0.045, threads=1} doWork
+1 | | | |-> 0.362 - 293.105% [8] {min=0.362, max=0.362, mean=0.045, threads=1} foo_detach
+1 | | | | |-> 0.361 - 292.345% [8] {min=0.361, max=0.361, mean=0.045, threads=1} doWork
+1 | | | |-> 0.161 - 130.697% [16] {min=0.161, max=0.161, mean=0.010, threads=8} doWork
+1 | | |-> 0.020 - 16.323% [2] {min=0.020, max=0.020, mean=0.010, threads=1} doWork
+11 total graph nodes
+
+Task tree also written to tasktree.txt.
+Computing new stats...
+Building dot file
+done.
+```
