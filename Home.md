@@ -3,7 +3,7 @@ Welcome to the apex-tutorial wiki!
 To follow along with the tutorial examples, please follow the appropriate link below:
 
 * [Standard C++ threads](Standard-CPP-threads)
-* [C POSIX Pthreads](C-Pthreads)
+* [C POSIX Pthreads](C-POSIX-threads)
 * [OpenMP examples]()
 * [MPI + OpenMP example]()
 * [Kokkos Example]()
