@@ -549,7 +549,7 @@ After opening the trace you should see all threads from the execution, and when 
 
 ## `std_thread` example with APEX instrumentation
 
-While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation (see Reference Manual, C API)[http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/apex_8h.html]. In the meantime, let's look at the source code for the `apex_std_thread_cpp` program to see what has been added:
+While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation (see Reference Manual, C++ API)[http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/namespaceapex.html]. In the meantime, let's look at the source code for the `apex_std_thread_cpp` program to see what has been added:
 
 [apex_std_thread.cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/apex_std_thread.cpp)
 
