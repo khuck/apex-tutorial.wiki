@@ -573,4 +573,204 @@ After opening the trace you should see all threads from the execution, and when 
 
 While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation (see Reference Manual, C API)[http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/apex_8h.html]. In the meantime, let's look at the source code for the `apex_pthread_c` program to see what has been added:
 
-https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/apex_pthread.c#L1-L74
+[apex_pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c)
+
+Running this example without `apex_exec` will provide some useful information, since APEX is linked into the executable:
+
+```
+kehuck1@uan01:~/src/apex-tutorial> ./build/bin/apex_pthread_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 2 working!
+someThread : Thread 3 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+
+Start Date/Time: 25/02/2023 22:58:56
+Elapsed time: 0.101764 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 21
+Available CPU time on rank 0: 2.13703 seconds
+Available CPU time on all ranks: 2.13703 seconds
+
+Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
+---------------------------------------------------------------------------------------------------------
+                               1 Minute Load average :      1       2.33       2.33       2.33       0.00
+                                      status:Threads :      1       2.00       2.00       2.00       0.00
+                                    status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
+                                     status:VmExe kB :      1       8.00       8.00       8.00       0.00
+                                     status:VmHWM kB :      1   4.29e+04   4.29e+04   4.29e+04       0.00
+                                     status:VmLck kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
+                                     status:VmPTE kB :      1     488.00     488.00     488.00       0.00
+                                    status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
+                                     status:VmPin kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmRSS kB :      1   4.29e+04   4.29e+04   4.29e+04       0.00
+                                    status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
+                                     status:VmStk kB :      1     160.00     160.00     160.00       0.00
+                                    status:VmSwap kB :      1       0.00       0.00       0.00       0.00
+                   status:nonvoluntary_ctxt_switches :      1       1.00       1.00       1.00       0.00
+                      status:voluntary_ctxt_switches :      1      44.00      44.00      44.00       0.00
+---------------------------------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
+--------------------------------------------------------------------------------------------------------------------------------
+                                           APEX MAIN :      1        0        1       0.10       0.10       0.10   100.0   100.0
+                                              doWork :     27        0       21       0.02       0.63       0.03    29.6    29.6
+                                                 foo :     16        0       15       0.03       0.40       0.03    18.8    26.3
+                                          someThread :      4        0        3       0.05       0.20       0.07     9.5    66.6
+        int apex_preload_main(int, char **, char **) :      1        0        1       0.10       0.10       0.10     4.8    99.9
+                                                main :      1        0        1       0.10       0.10       0.10     4.8    99.9
+--------------------------------------------------------------------------------------------------------------------------------
+
+                                           APEX Idle :                           0.70    32.6
+
+--------------------------------------------------------------------------------------------------------------------------------
+                                        Total timers : 49
+```
+
+However, including `--apex:pthread` will provide more useful data, and will allow us to capture the task dependency graph:
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:tasktree ./build/bin/apex_pthread_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 2 working!
+someThread : Thread 3 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 0 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 1 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 2 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+foo : Thread 3 working!
+
+Start Date/Time: 25/02/2023 23:00:32
+Elapsed time: 0.102636 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 21
+Available CPU time on rank 0: 2.15537 seconds
+Available CPU time on all ranks: 2.15537 seconds
+
+Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
+---------------------------------------------------------------------------------------------------------
+                               1 Minute Load average :      1       5.30       5.30       5.30       0.00
+                                      status:Threads :      1       2.00       2.00       2.00       0.00
+                                    status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
+                                     status:VmExe kB :      1       8.00       8.00       8.00       0.00
+                                     status:VmHWM kB :      1   4.28e+04   4.28e+04   4.28e+04       0.00
+                                     status:VmLck kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
+                                     status:VmPTE kB :      1     484.00     484.00     484.00       0.00
+                                    status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
+                                     status:VmPin kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmRSS kB :      1   4.28e+04   4.28e+04   4.28e+04       0.00
+                                    status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
+                                     status:VmStk kB :      1     160.00     160.00     160.00       0.00
+                                    status:VmSwap kB :      1       0.00       0.00       0.00       0.00
+                   status:nonvoluntary_ctxt_switches :      1       2.00       2.00       2.00       0.00
+                      status:voluntary_ctxt_switches :      1       6.00       6.00       6.00       0.00
+---------------------------------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
+--------------------------------------------------------------------------------------------------------------------------------
+                                           APEX MAIN :      1        0        1       0.10       0.10       0.10   100.0   100.0
+                     OS Thread: APEX pthread wrapper :     21        0       20       0.03       0.71       0.04    32.9    34.6
+                                              doWork :     27        0       21       0.02       0.63       0.03    29.4    29.4
+                                                 foo :     16        0       15       0.03       0.40       0.03    18.7    26.2
+                                          someThread :      4        0        3       0.05       0.20       0.07     9.4    66.0
+                       execute_native_thread_routine :      1        0        1       0.10       0.10       0.10     4.8   100.0
+                   Main Thread: APEX Pthread Wrapper :      1        0        1       0.10       0.10       0.10     4.8   100.0
+        int apex_preload_main(int, char **, char **) :      1        0        1       0.10       0.10       0.10     4.8    99.9
+                                                main :      1        0        1       0.10       0.10       0.10     4.8    99.9
+                                        pthread_join :      4        0        1       0.02       0.07       0.07     3.3    69.0
+                                      pthread_create :     21        0        5       0.00       0.00       0.00     0.2     0.7
+                                      pthread_detach :     17        0        4       0.00       0.00       0.00     0.0     0.0
+--------------------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------------------
+                                        Total timers : 114
+Writing: .//apex_tasktree.csv
+
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --ascii --dot
+Reading tasktree...
+Read 21 rows
+Found 0 ranks, with max graph node index of 20 and depth of 12
+building common tree...
+Rank 0 ...
+1-> 0.103 - 100.000% [1] {min=0.103, max=0.103, mean=0.103, threads=1} APEX MAIN
+1 |-> 0.103 - 99.979% [1] {min=0.103, max=0.103, mean=0.103, threads=1} Main Thread: APEX Pthread Wrapper
+1 | |-> 0.103 - 99.898% [1] {min=0.103, max=0.103, mean=0.103, threads=1} int apex_preload_main(int, char **, char **)
+1 | | |-> 0.102 - 99.857% [1] {min=0.102, max=0.102, mean=0.102, threads=1} main
+1 | | | |-> 0.071 - 69.025% [4] {min=0.071, max=0.071, mean=0.018, threads=1} pthread_join
+1 | | | |-> 0.030 - 29.419% [3] {min=0.030, max=0.030, mean=0.010, threads=1} doWork
+1 | | | |-> 0.001 - 1.347% [4] {min=0.001, max=0.001, mean=0.000, threads=1} pthread_create
+1 | | | | |-> 0.203 - 198.111% [4] {min=0.203, max=0.203, mean=0.051, threads=4} OS Thread: APEX pthread wrapper
+1 | | | | | |-> 0.203 - 198.066% [4] {min=0.203, max=0.203, mean=0.051, threads=4} someThread
+1 | | | | | | |-> 0.203 - 198.014% [4] {min=0.203, max=0.203, mean=0.051, threads=4} someThread
+1 | | | | | | | |-> 0.201 - 195.655% [8] {min=0.201, max=0.201, mean=0.025, threads=4} doWork
+1 | | | | | | | |-> 0.002 - 1.995% [16] {min=0.002, max=0.002, mean=0.000, threads=4} pthread_create
+1 | | | | | | | | |-> 0.403 - 393.128% [16] {min=0.403, max=0.403, mean=0.025, threads=16} OS Thread: APEX pthread wrapper
+1 | | | | | | | | | |-> 0.403 - 392.815% [16] {min=0.403, max=0.403, mean=0.025, threads=16} foo
+1 | | | | | | | | | | |-> 0.403 - 392.311% [16] {min=0.403, max=0.403, mean=0.025, threads=16} foo
+1 | | | | | | | | | | | |-> 0.402 - 391.693% [16] {min=0.402, max=0.402, mean=0.025, threads=16} doWork
+1 | | | | | | | |-> 0.000 - 0.008% [16] {min=0.000, max=0.000, mean=0.000, threads=4} pthread_detach
+1 |-> 0.000 - 0.142% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_create
+1 | |-> 0.103 - 100.040% [1] {min=0.103, max=0.103, mean=0.103, threads=1} OS Thread: APEX pthread wrapper
+1 | | |-> 0.103 - 99.983% [1] {min=0.103, max=0.103, mean=0.103, threads=1} execute_native_thread_routine
+1 |-> 0.000 - 0.001% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_detach
+22 total graph nodes
+
+Task tree also written to tasktree.txt.
+Computing new stats...
+Building dot file
+done.
+```
+![DOT task graph of apex_pthread_c example](figures/apex_pthread_c.dot.svg)
+
