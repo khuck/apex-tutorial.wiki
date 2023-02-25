@@ -1,0 +1,1 @@
+The following example will introduce APEX using C POSIX threads.
