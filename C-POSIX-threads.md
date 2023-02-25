@@ -778,7 +778,7 @@ An observant user will notice that the `someFunction` and `foo` functions were c
 
 ## `pthread_c` example with compiler instrumentation
 
-A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `pthread_inst_c` executable. It is the same source code as [pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c), however it was compiled with compiler instrumentation flags (where supported). Running this example without `apex_exec` should give the same output as the `pthread_c` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
+A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `pthread_inst_c` executable. It is the same source code as [pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c), however it was compiled with compiler instrumentation flags (where supported, see [CMakeLists.txt](https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/CMakeLists.txt#L14-L22)). Running this example without `apex_exec` should give the same output as the `pthread_c` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
 ```
 kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:tasktree ./build/bin/pthread_inst_c
   ___  ______ _______   __
