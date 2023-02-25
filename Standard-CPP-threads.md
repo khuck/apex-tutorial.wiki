@@ -1024,3 +1024,4 @@ Computing new stats...
 Building dot file
 done.
 ```
+![DOT task graph of apex_deps_std_thread_cpp example](figures/apex_deps_std_thread_cpp.dot.svg)
