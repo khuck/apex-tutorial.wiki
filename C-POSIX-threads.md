@@ -433,3 +433,105 @@ pthread_detach                                 0.00  17.00      0.00  ...     0.
 
 [10 rows x 8 columns]
 ```
+
+APEX will also capture the dependency between tasks in the sample application. To capture and visualize the task dependency tree, we'll add the `--apex:tasktree` option and use the `apex-treesummary.py` analysis script to visualize the resulting CSV file.
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:tasktree ./build/bin/pthread_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 3 working!
+someThread : Thread 2 working!
+...
+Writing: .//apex_tasktree.csv
+```
+To see the available options with `apex-treesummary.py`, use the `--help` flag:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --help
+usage: apex-treesummary.py [-h] [--filename FILENAME] [--tau] [--dot] [--ascii] [--tlimit N]
+                           [--dlimit d] [--qlimit Q] [--rlimit R] [--keep K] [--drop D] [--agg A]
+                           [--sort C]
+
+Post-process APEX flat profiles.
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --filename FILENAME  The filename to parse (default: ./apex_tasktree.csv)
+  --tau                Convert to TAU profiles (default: false)
+  --dot                Generate DOT file for graphviz (default: false)
+  --ascii              Output ASCII tree output (default: true)
+  --tlimit N           Limit timers to those with value over N (default: 0)
+  --dlimit d           Limit tree to depth of d (default: none)
+  --qlimit Q           Limit timers to those in the Q quantile (default: None)
+  --rlimit R           Limit data to those in the first R ranks (default: all ranks)
+  --keep K             Keep only subtree starting at K (default: "APEX MAIN")
+  --drop D             Drop subtree starting at D (default: drop nothing)
+  --agg A              Aggregation operation for timers and counters (default: mean)Accepted methods:
+                         count   Returns count for each group
+                         size    Returns size for each group
+                         sum     Returns total sum for each group
+                         mean    Returns mean for each group. Same as average()
+                         average Returns average for each group. Same as mean()
+                         std     Returns standard deviation for each group
+                         var     Return var for each group
+                         sem     Standard error of the mean of groups
+                         min     Returns minimum value for each group
+                         max     Returns maximum value for each group
+                         first   Returns first value for each group
+                         last    Returns last value for each group
+                         nth     Returns nth value for each group
+  --sort C             Column to sort timers (default: tot/thr)
+```
+To render an ASCII tree, we will do the following:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --ascii
+Reading tasktree...
+Read 15 rows
+Found 0 ranks, with max graph node index of 14 and depth of 8
+building common tree...
+Rank 0 ...
+1-> 0.102 - 100.000% [1] {min=0.102, max=0.102, mean=0.102, threads=1} APEX MAIN
+1 |-> 0.102 - 99.980% [1] {min=0.102, max=0.102, mean=0.102, threads=1} Main Thread: APEX Pthread Wrapper
+1 | |-> 0.102 - 99.884% [1] {min=0.102, max=0.102, mean=0.102, threads=1} int apex_preload_main(int, char **, char **)
+1 | | |-> 0.071 - 69.414% [4] {min=0.071, max=0.071, mean=0.018, threads=1} pthread_join
+1 | | |-> 0.001 - 0.810% [4] {min=0.001, max=0.001, mean=0.000, threads=1} pthread_create
+1 | | | |-> 0.203 - 199.004% [4] {min=0.203, max=0.203, mean=0.051, threads=4} OS Thread: APEX pthread wrapper
+1 | | | | |-> 0.203 - 198.968% [4] {min=0.203, max=0.203, mean=0.051, threads=4} someThread
+1 | | | | | |-> 0.002 - 1.937% [16] {min=0.002, max=0.002, mean=0.000, threads=4} pthread_create
+1 | | | | | | |-> 0.402 - 394.376% [16] {min=0.402, max=0.402, mean=0.025, threads=16} OS Thread: APEX pthread wrapper
+1 | | | | | | | |-> 0.402 - 394.114% [16] {min=0.402, max=0.402, mean=0.025, threads=16} foo
+1 | | | | | |-> 0.000 - 0.008% [16] {min=0.000, max=0.000, mean=0.000, threads=4} pthread_detach
+1 |-> 0.000 - 0.138% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_create
+1 | |-> 0.102 - 100.000% [1] {min=0.102, max=0.102, mean=0.102, threads=1} OS Thread: APEX pthread wrapper
+1 | | |-> 0.102 - 99.964% [1] {min=0.102, max=0.102, mean=0.102, threads=1} execute_native_thread_routine
+1 |-> 0.000 - 0.002% [1] {min=0.000, max=0.000, mean=0.000, threads=1} pthread_detach
+16 total graph nodes
+
+Task tree also written to tasktree.txt.
+```
+To generate a DOT file that can be rendered with Graphviz `dot`:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --dot
+Reading tasktree...
+Read 15 rows
+Found 0 ranks, with max graph node index of 14 and depth of 8
+building common tree...
+Rank 0 ...
+Computing new stats...
+Building dot file
+done.
+```
+We then render the dot file (requires a graphviz installation):
+```
+dot -Tpdf -O tasktree.dot
+```
