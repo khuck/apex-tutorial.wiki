@@ -774,3 +774,4 @@ done.
 ```
 ![DOT task graph of apex_pthread_c example](figures/apex_pthread_c.dot.svg)
 
+An observant user will notice that the `someFunction` and `foo` functions were captured twice - once by the instrumentation and once by the `pthread_create` wrapper.
