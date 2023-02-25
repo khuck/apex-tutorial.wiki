@@ -749,6 +749,110 @@ done.
 
 An observant user will notice that unlike the C example, the `someFunction` and `foo` functions were not captured twice - they were only captured once by the instrumentation and the `pthread_create` wrapper captured `execute_native_thread_routine`.
 
+## `pthread_c` example with compiler instrumentation
+
+A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `std_thread_inst_cpp` executable. It is the same source code as [std_thread_cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/std_thread.cpp), however it was compiled with compiler instrumentation flags (where supported, see [CMakeLists.txt](https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/CMakeLists.txt#L14-L22)). Running this example without `apex_exec` should give the same output as the `std_thread_cpp` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread ./build/bin/std_thread_inst_cpp
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+foo : Thread 1 working!
+foo : Thread 2 working!
+foo_detach : Thread 2 working!
+foo_detach : Thread 1 working!
+foo : Thread 4 working!
+foo : Thread 3 working!
+foo : Thread 7 working!
+foo_detach : Thread 4 working!
+foo_detach : Thread 3 working!
+foo : Thread 5 working!
+foo : Thread 8 working!
+foo : Thread 6 working!
+foo_detach : Thread 7 working!
+foo_detach : Thread 8 working!
+foo_detach : Thread 5 working!
+foo_detach : Thread 6 working!
+
+Start Date/Time: 26/02/2023 00:06:19
+Elapsed time: 0.123198 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 25
+Available CPU time on rank 0: 3.07994 seconds
+Available CPU time on all ranks: 3.07994 seconds
+
+Counter                                              :  #samp | minimum |    mean  |  maximum |  stddev
+---------------------------------------------------------------------------------------------------------
+                                      status:Threads :      1       2.00       2.00       2.00       0.00
+                                    status:VmData kB :      1   4.16e+05   4.16e+05   4.16e+05       0.00
+                                     status:VmExe kB :      1      32.00      32.00      32.00       0.00
+                                     status:VmHWM kB :      1   4.26e+04   4.26e+04   4.26e+04       0.00
+                                     status:VmLck kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmLib kB :      1   1.81e+05   1.81e+05   1.81e+05       0.00
+                                     status:VmPTE kB :      1     492.00     492.00     492.00       0.00
+                                    status:VmPeak kB :      1   8.56e+05   8.56e+05   8.56e+05       0.00
+                                     status:VmPin kB :      1       0.00       0.00       0.00       0.00
+                                     status:VmRSS kB :      1   4.26e+04   4.26e+04   4.26e+04       0.00
+                                    status:VmSize kB :      1   7.90e+05   7.90e+05   7.90e+05       0.00
+                                     status:VmStk kB :      1     160.00     160.00     160.00       0.00
+                                    status:VmSwap kB :      1       0.00       0.00       0.00       0.00
+                   status:nonvoluntary_ctxt_switches :      1       1.00       1.00       1.00       0.00
+                      status:voluntary_ctxt_switches :      1      11.00      11.00      11.00       0.00
+---------------------------------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls| #yields| #thread|     mean |    total |  tot/thr | %total | %wall
+--------------------------------------------------------------------------------------------------------------------------------
+                                           APEX MAIN :      1        0        1       0.12       0.12       0.12   100.0   100.0
+                     OS Thread: APEX pthread wrapper :     25        0       24       0.06       1.38       0.06    44.7    46.6
+                       execute_native_thread_routine :     25        8       25       0.04       1.02       0.04    33.0    33.0
+                                        pthread_join :     16        0        8       0.03       0.46       0.06    15.0    47.0
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.05       0.36       0.05    11.8    42.0
+std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.05       0.36       0.05    11.7    42.0
+std::call_once<void (std::__future_base::_State_bas… :      8        0        7       0.05       0.36       0.05    11.7    42.0
+std::__future_base::_State_baseV2::_M_do_set(std::f… :      8        0        7       0.05       0.36       0.05    11.7    41.9
+std::_Function_handler<std::unique_ptr<std::__futur… :      8        0        7       0.05       0.36       0.05    11.7    41.9
+std::__future_base::_Task_setter<std::unique_ptr<st… :      8        0        7       0.05       0.36       0.05    11.7    41.9
+                                            foo(int) :      8        0        7       0.05       0.36       0.05    11.7    41.9
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.05       0.36       0.05    11.7    41.9
+                                     foo_detach(int) :      8        0        7       0.05       0.36       0.05    11.7    41.9
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        8        8       0.02       0.17       0.02     5.5    17.1
+                                     someThread(int) :      8        8        8       0.02       0.17       0.02     5.5    17.1
+                   Main Thread: APEX Pthread Wrapper :      1        0        1       0.12       0.12       0.12     4.0   100.0
+        int apex_preload_main(int, char **, char **) :      1        0        1       0.12       0.12       0.12     4.0    99.9
+                                                main :      1        0        1       0.12       0.12       0.12     4.0    99.9
+                                      pthread_create :     25        0        9       0.00       0.01       0.00     0.2     0.7
+std::future<std::result_of<std::decay<int (&)(int)>… :      8        0        7       0.00       0.00       0.00     0.1     0.4
+std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.00       0.00       0.00     0.1     0.3
+std::__cxx11::basic_string<char, std::char_traits<c… :     57        0       27       0.00       0.00       0.00     0.0     0.0
+     std::__basic_future<int>::_M_get_result() const :      8        8        8       0.00       0.00       0.00     0.0     0.0
+std::__future_base::_Async_state_commonV2::_M_compl… :      8        8        8       0.00       0.00       0.00     0.0     0.0
+std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::__future_base::_Async_state_impl<std::thread::… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::__cxx11::basic_string<char, std::char_traits<c… :    102        0       27       0.00       0.00       0.00     0.0     0.0
+      std::__future_base::_Result<int>::_M_destroy() :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::call_once<void (std::thread::*)(), std::thread… :      8        8        8       0.00       0.00       0.00     0.0     0.0
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+                                      pthread_detach :      9        0        8       0.00       0.00       0.00     0.0     0.0
+std::thread::_State_impl<std::thread::_Invoker<std:… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+        std::__future_base::_Result<int>::~_Result() :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::_Function_base::_Base_manager<std::__future_ba… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+std::_Sp_counted_ptr_inplace<std::__future_base::_A… :      8        0        7       0.00       0.00       0.00     0.0     0.0
+--------------------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------------------------------------
+                                        Total timers : 470
+```
 
 
 
