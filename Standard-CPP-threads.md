@@ -8,7 +8,7 @@ This example will use the following programs:
  * [apex_deps_std_thread.cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C%2B%2B/std_thread/apex_deps_std_thread.cpp)
 
 ## Running the simple example
-To begin, we'll run just the simple `pthread_c` executable, assuming that the CMake build directory is called `build`:
+To begin, we'll run just the simple `std_thread_cpp` executable, assuming that the CMake build directory is called `build`:
 ```
 kehuck1@uan01:~/src/apex-tutorial> ./build/bin/std_thread_cpp
 foo : Thread 1 working!
@@ -176,7 +176,7 @@ We can see from the example output that we know that APEX has been engaged, due 
 
 ## Running the simple example with APEX and POSIX thread support
 
-Let's see what happens when we add the `--apex:pthread` flag (as mentioned above, for convenience we can add the flags anywhere after `apex_exec` - we can call `apex_exec --apex:pthread ./build/bin/pthread_c` or `apex_exec ./build/bin/pthread_c --apex:pthread`):
+Let's see what happens when we add the `--apex:pthread` flag (as mentioned above, for convenience we can add the flags anywhere after `apex_exec` - we can call `apex_exec --apex:pthread ./build/bin/std_thread_cpp` or `apex_exec ./build/bin/std_thread_cpp --apex:pthread`):
 
 ```
 kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread ./build/bin/std_thread_cpp
@@ -749,7 +749,7 @@ done.
 
 An observant user will notice that unlike the C example, the `someFunction` and `foo` functions were not captured twice - they were only captured once by the instrumentation and the `pthread_create` wrapper captured `execute_native_thread_routine`.
 
-## `pthread_c` example with compiler instrumentation
+## `std_thread_cpp` example with compiler instrumentation
 
 A similar example using compiler-based instrumentation (i.e. `-finstrument-functions`) is provided with the `std_thread_inst_cpp` executable. It is the same source code as [std_thread_cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/std_thread.cpp), however it was compiled with compiler instrumentation flags (where supported, see [CMakeLists.txt](https://github.com/khuck/apex-tutorial/blob/7fc95aebfd1b115c543a193d5ec84c34e15f9ec3/src/C/pthread/CMakeLists.txt#L14-L22)). Running this example without `apex_exec` should give the same output as the `std_thread_cpp` example. However, running with `apex_exec` will provide implementations of the `__cyg_profile_func_enter` and `__cyg_profile_func_exit` symbols, and APEX will time all instrumented functions:
 ```
@@ -920,6 +920,9 @@ done.
 
 ![DOT task graph of std_thread_inst_cpp example](figures/std_thread_inst_cpp.dot.svg)
 
+## `std_thread` example with APEX instrumentation...and dependencies
 
+The final example with std::threads uses the APEX C++ api to include task dependencies without requiring the POSIX thread wrappers.
 
+[apex_deps_std_thread.cpp](https://github.com/khuck/apex-tutorial/blob/main/src/C++/std_thread/apex_deps_std_thread.cpp)
 
