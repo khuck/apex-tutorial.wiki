@@ -34,6 +34,8 @@ foo : Thread 3 working!
 ```
 As you can see, there isn't a lot going on, just a main function that spawns 4 threads, and each of those 4 treads will spawn 4 more threads, and detach from them. That means the parent thread considers these tasks "fire and forget" tasks, and will not wait for them to finish or expect a return value.
 
+## Running the simple example with APEX
+
 APEX includes a program called `apex_exec`, which is a convenience bash script for preloading the APEX libraries and dependencies, as well as setting any necessary environment variables to control APEX. To see all the options possible with `apex_exec`, run it without arguments or with the `--apex:help` flag:
 
 ```
@@ -179,6 +181,8 @@ CPU Timers                                           : #calls|   mean |   total
                                         Total timers : 1
 ```
 We can see from the example output that we know that APEX has been engaged, due to the APEX header that prints APEX configuration information as a sanity check. Then the regular program output is generated, followed by a performance summary text output. The `Counter` section of the output shows third-person hardware/operating system measurements, and the `CPU Timers` section shows two timers that don't offer a lot of detail. APEX includes a wrapper for the `__libc_start_main()` function that captures the time spent in the whole program, and there is an `APEX MAIN` timer that captures time spent between APEX initialization and finalization (not included in the "Total timers" count).
+
+## Running the simple example with APEX and POSIX thread support
 
 Let's see what happens when we add the `--apex:pthread` flag (as mentioned above, for convenience we can add the flags anywhere after `apex_exec` - we can call `apex_exec --apex:pthread ./build/bin/pthread_c` or `apex_exec ./build/bin/pthread_c --apex:pthread`):
 
@@ -345,6 +349,8 @@ CPU Timers                                           : #calls| #yields| #thread|
                                         Total timers : 85
 ```
 
+## Running the simple example with APEX output files
+
 We see much more detailed information. For real applications we will likely want to save this data for later analysis, so APEX provides a few output formats to choose from:
  * CSV output with `--apex:csv`
  * TAU profile output with `--apex:tau`
@@ -368,6 +374,8 @@ someThread : Thread 2 working!
 ...
 Writing: .//apex_profiles.csv
 ```
+
+## Using apex-summary.py
 
 Using the CSV output option, we can then post-process the output data with the `apex-summary.py` Python script. This python script has a few commonly installed module dependencies, such as `pandas` and `numpy`.
 
@@ -434,6 +442,8 @@ pthread_detach                                 0.00  17.00      0.00  ...     0.
 [10 rows x 8 columns]
 ```
 
+## APEX and task dependency trees
+
 APEX will also capture the dependency between tasks in the sample application. To capture and visualize the task dependency tree, we'll add the `--apex:tasktree` option and use the `apex-treesummary.py` analysis script to visualize the resulting CSV file.
 
 ```
@@ -455,6 +465,9 @@ someThread : Thread 2 working!
 ...
 Writing: .//apex_tasktree.csv
 ```
+
+## Using apex-treesummary.py
+
 To see the available options with `apex-treesummary.py`, use the `--help` flag:
 ```
 kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --help
