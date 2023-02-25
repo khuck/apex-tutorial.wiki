@@ -344,3 +344,92 @@ CPU Timers                                           : #calls| #yields| #thread|
 --------------------------------------------------------------------------------------------------------------------------------
                                         Total timers : 85
 ```
+
+We see much more detailed information. For real applications we will likely want to save this data for later analysis, so APEX provides a few output formats to choose from:
+ * CSV output with `--apex:csv`
+ * TAU profile output with `--apex:tau`
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:csv ./build/bin/pthread_c
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+someThread : Thread 0 working!
+someThread : Thread 1 working!
+someThread : Thread 3 working!
+someThread : Thread 2 working!
+...
+Writing: .//apex_profiles.csv
+```
+
+Using the CSV output option, we can then post-process the output data with the `apex-summary.py` Python script. This python script has a few commonly installed module dependencies, such as `pandas` and `numpy`.
+
+```
+kehuck1@uan01:~/src/apex-tutorial> apex-summary.py --help
+usage: apex-summary.py [-h] [--filename FILENAME] [--counters] [--timers] [--tau] [--other]
+                       [--limit N] [--agg A] [--sort C]
+
+Post-process APEX flat profiles.
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --filename FILENAME  The filename to parse (default: ./apex_profiles.csv)
+  --counters           Print the counter data (default: false)
+  --timers             Print the timer data (default: false)
+  --tau                Convert to TAU profiles (default: false)
+  --other              Aggregate all other timers and show value (default: false)
+  --limit N            Limit timers to top N timers (default: 30)
+  --agg A              Aggregation operation for timers and counters (default: mean)
+  --sort C             Column to sort timers (default: tot/thr)
+```
+Sample output from `apex-summary.py`:
+```
+kehuck1@uan01:~/src/apex-tutorial> apex-summary.py --counters --timers
+
+----------------------------------------------------------------------------------------------------
+APEX Counters aggregated by mean
+----------------------------------------------------------------------------------------------------
+                                   samples   minimum      mean   maximum  stddev
+Counter
+1 Minute Load average                 1.00      3.00      3.00      3.00    0.00
+status:Threads                        1.00      2.00      2.00      2.00    0.00
+status:VmData kB                      1.00 415540.00 415540.00 415540.00    0.00
+status:VmExe kB                       1.00      8.00      8.00      8.00    0.00
+status:VmHWM kB                       1.00  42860.00  42860.00  42860.00    0.00
+status:VmLck kB                       1.00      0.00      0.00      0.00    0.00
+status:VmLib kB                       1.00 181316.00 181316.00 181316.00    0.00
+status:VmPTE kB                       1.00    484.00    484.00    484.00    0.00
+status:VmPeak kB                      1.00 855608.00 855608.00 855608.00    0.00
+status:VmPin kB                       1.00      0.00      0.00      0.00    0.00
+status:VmRSS kB                       1.00  42860.00  42860.00  42860.00    0.00
+status:VmSize kB                      1.00 790072.00 790072.00 790072.00    0.00
+status:VmStk kB                       1.00    160.00    160.00    160.00    0.00
+status:VmSwap kB                      1.00      0.00      0.00      0.00    0.00
+status:nonvoluntary_ctxt_switches     1.00      1.00      1.00      1.00    0.00
+status:voluntary_ctxt_switches        1.00      5.00      5.00      5.00    0.00
+
+----------------------------------------------------------------------------------------------------
+Top 30 APEX Timers sorted by tot/thr aggregated by mean
+----------------------------------------------------------------------------------------------------
+                                              total  calls  tot/call  ...  tot/thr  %total  %wall
+Timer                                                                 ...
+APEX MAIN                                      0.10   1.00      0.10  ...     0.10  100.00 100.00
+Main Thread: APEX Pthread Wrapper              0.10   1.00      0.10  ...     0.10   99.99  99.99
+int apex_preload_main(int, char **, char **)   0.10   1.00      0.10  ...     0.10   99.90  99.90
+execute_native_thread_routine                  0.10   1.00      0.10  ...     0.10   99.87  99.87
+pthread_join                                   0.07   4.00      0.02  ...     0.07   69.47  69.47
+someThread                                     0.20   4.00      0.05  ...     0.07  199.22  66.41
+OS Thread: APEX pthread wrapper                0.71  21.00      0.03  ...     0.04  693.13  34.66
+foo                                            0.40  16.00      0.03  ...     0.03  393.73  26.25
+pthread_create                                 0.00  21.00      0.00  ...     0.00    3.30   0.66
+pthread_detach                                 0.00  17.00      0.00  ...     0.00    0.01   0.00
+
+[10 rows x 8 columns]
+```
