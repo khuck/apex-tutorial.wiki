@@ -538,14 +538,14 @@ APEX provides a couple output formats for tracing data:
 Let's see what we get when we trace the example:
 
 ```
-kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:gtrace ./build/bin/pthread_c
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:pthread --apex:gtrace ./build/bin/std_thread_cpp
 ```
 We should see a `trace_events.0.json.gz` file written to the current working directory. To visualize this trace, open it in [Perfetto](https://perfetto.dev/), which is a web-based trace visualization tool that can be accessed at `https://ui.perfetto.dev/` in your web browser (Google Chrome recommended).
 
 Open the URL, and load the trace from your local computer:
 ![Perfetto main window](figures/perfetto_intro.png)
 After opening the trace you should see all threads from the execution, and when selecting on a thread you should see the flow event tracing it back to the function call that created it:
-![Perfetto main window](figures/perfetto_pthread_c.png)
+![Perfetto main window](figures/perfetto_std_thread_cpp.png)
 
 ## `std_thread` example with APEX instrumentation
 
