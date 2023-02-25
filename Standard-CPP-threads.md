@@ -251,7 +251,7 @@ CPU Timers                                           : #calls|   mean |   total
 --------------------------------------------------------------------------------
                                         Total timers : 102
 ```
-We can see much more detail now - the APEX library has wrappers for some `pthread_*` functions, allowing it to capture more information. In this case. we now see timers for `pthread_create`, as well as a timer around the top-level functions called by the spawned threads, `someThread` and `foo`. APEX also includes some top-level timers for each thread encountered in the system, both the `Main Thread` and the `OS Thread`s. For completeness/convenience, we also see wrappers around `pthread_join` and `pthread_detach`, providing additional insight.
+We can see much more detail now - the APEX library has wrappers for some `pthread_*` functions, allowing it to capture more information. In this case. we now see timers for `pthread_create`, as well as a timer around the top-level function called by the spawned threads, `execute_native_thread_routine` - which happens to be the C++ wrapper around the target function/lambda. APEX also includes some top-level timers for each thread encountered in the system, both the `Main Thread` and the `OS Thread`s. For completeness/convenience, we also see wrappers around `pthread_join` and `pthread_detach`, providing additional insight.
 
 Let's now get more information from APEX, by requesting detailed screen output:
 
@@ -747,7 +747,7 @@ done.
 ```
 ![DOT task graph of apex_std_thread_cpp example](figures/apex_std_thread_cpp.dot.svg)
 
-An observant user will notice that the `someFunction` and `foo` functions were captured twice - once by the instrumentation and once by the `pthread_create` wrapper.
+An observant user will notice that unlike the C example, the `someFunction` and `foo` functions were not captured twice - they were only captured once by the instrumentation and the `pthread_create` wrapper captured `execute_native_thread_routine`.
 
 
 
