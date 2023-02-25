@@ -535,3 +535,4 @@ We then render the dot file (requires a graphviz installation):
 ```
 dot -Tpdf -O tasktree.dot
 ```
+![DOT task graph of pthread_c example](figures/pthread_c.dot.svg)
