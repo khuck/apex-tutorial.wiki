@@ -918,7 +918,7 @@ Building dot file
 done.
 ```
 
-![DOT task graph of apex_std_thread_cpp example](figures/apex_std_thread_cpp.dot.svg)
+![DOT task graph of std_thread_inst_cpp example](figures/std_thread_inst_cpp.dot.svg)
 
 
 
