@@ -16,6 +16,10 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 * [MPI + OpenMP example]()
 
+## HIP
+
+* [HIP Example](HIP-Example)
+
 ## Kokkos
 
 * [Kokkos Example]()
