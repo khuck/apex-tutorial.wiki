@@ -66,7 +66,7 @@ where APEX options are zero or more of:
     --apex:postprocess            run post-process scripts (graphviz, python) on output data after exit
 ```
 
-# Common Data Collection Features
+## Common Data Collection Features
 
 ```
     --apex:verbose                enable verbose list of APEX environment variables
@@ -106,6 +106,32 @@ These options control the different data output methods from APEX.
 These options control "throttling" of high-frequency, low-duration events.
 
 ```
+    --apex:cpuinfo                enable sampling of /proc/cpuinfo (Linux only)
+    --apex:meminfo                enable sampling of /proc/meminfo (Linux only)
+    --apex:net                    enable sampling of /proc/net/dev (Linux only)
+    --apex:status                 enable sampling of /proc/self/status (Linux only)
+    --apex:io                     enable sampling of /proc/self/io (Linux only)
+    --apex:period <value>         specify frequency of OS/HW sampling
+```
+These options control hardware/OS monitoring support.
+```
+    --apex:ompt                   enable OpenMP profiling (requires runtime support)
+    --apex:ompt_simple            only enable OpenMP Tools required events
+    --apex:ompt_details           enable all OpenMP Tools events
+```
+These options control OpenMP support.
+```
+    --apex:source                 resolve function, file and line info for address lookups with binutils
+                                  (default: function only)
+    --apex:preload <lib>          extra libraries to load with LD_PRELOAD _before_ APEX libraries
+                                  (LD_PRELOAD value is added _after_ APEX libraries)
+    --apex:postprocess            run post-process scripts (graphviz, python) on output data after exit
+```
+These are all additional flags for controlling APEX behavior.
+
+## Device Features
+
+```
     --apex:openacc                enable OpenACC support
     --apex:kokkos                 enable Kokkos support
     --apex:kokkos_tuning          enable Kokkos runtime autotuning support
@@ -130,36 +156,12 @@ These options control "throttling" of high-frequency, low-duration events.
 ```
 These options all control device offload support.
 
-```
-    --apex:cpuinfo                enable sampling of /proc/cpuinfo (Linux only)
-    --apex:meminfo                enable sampling of /proc/meminfo (Linux only)
-    --apex:net                    enable sampling of /proc/net/dev (Linux only)
-    --apex:status                 enable sampling of /proc/self/status (Linux only)
-    --apex:io                     enable sampling of /proc/self/io (Linux only)
-    --apex:period <value>         specify frequency of OS/HW sampling
-```
-These options control hardware/OS monitoring support.
-```
-    --apex:ompt                   enable OpenMP profiling (requires runtime support)
-    --apex:ompt_simple            only enable OpenMP Tools required events
-    --apex:ompt_details           enable all OpenMP Tools events
-```
-These options control OpenMP support.
-```
-    --apex:source                 resolve function, file and line info for address lookups with binutils
-                                  (default: function only)
-    --apex:preload <lib>          extra libraries to load with LD_PRELOAD _before_ APEX libraries
-                                  (LD_PRELOAD value is added _after_ APEX libraries)
-    --apex:postprocess            run post-process scripts (graphviz, python) on output data after exit
-```
-These are all additional flags for controlling APEX behavior.
-
-# Utilities
+## Utilities
 
 * `apex_environment_help` - utility to show all available APEX environment variable names, types, descriptions and default values.
 * `apex_exec` - utility to preload the APEX support library and set APEX environment variables.
 
-# Post-Processing Features
+## Post-Processing Features
 
 * `apex-summary.py` - utility to parse APEX CSV files and perform data analysis from multiple ranks.
 * `apex-treesummary.py` - utility to parse APEX task tree CSV files and perform data analysis, data reduction, and generate tree representation of the APEX data from multiple ranks.
