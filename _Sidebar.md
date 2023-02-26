@@ -12,4 +12,10 @@
 
 # Feature Examples
 
+1. [General Features](General-Features)
+1. [Device Features](Device-Features)
+
 # Policy Examples
+
+1. [OpenMP Tuning](OpenMP-Tuning)
+1. [Kokkos Tuning](Kokkos-Tuning)

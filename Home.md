@@ -29,8 +29,13 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 * [Kokkos Example](Kokkos-Example)
 * [Kokkos Kernels](Kokkos-Kernels)
-* [Kokkos Tuning Example](Kokkos-Tuning-Example)
 
 # Feature Examples
 
+1. [General Features](General-Features)
+1. [Device Features](Device-Features)
+
 # Policy Examples
+
+1. [OpenMP Tuning](OpenMP-Tuning)
+1. [Kokkos Tuning](Kokkos-Tuning)
