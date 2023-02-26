@@ -42,7 +42,7 @@ As mentioned in the help message, OpenMP Tool (OMPT) support requires the necess
  * IBM XL compilers
 You'll notice that GCC is not on this list - currently there is no known effort to provide OMPT support in the GCC compilers.
 
-**_NOTE: Not all compilers/runtimes support the full OMPT set of events (some events are optional), and not all events support them correctly yet._**
+**_NOTE: Not all compilers/runtimes support the full OMPT set of events (some events are optional), and not all events support them correctly yet._** The following examples are using the AMD Clang/Clang++ 5.0.2 compilers.
 
 Enabling OMPT support in APEX requires one of the three flags specified above. For example, basic support is provided with the `--apex:ompt` flag (for information about the other APEX flags, see the [C POSIX Pthreads](C-POSIX-threads) and [Standard C++ threads](Standard-CPP-threads) tutorials):
 
