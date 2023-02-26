@@ -2,7 +2,7 @@
 
 To follow along with the tutorial examples, please follow the appropriate links below, in order:
 
-## Pthreads, C++ std::thread examples
+## C POSIX threads, C++ std::thread examples
 
 * [C POSIX Pthreads](C-POSIX-threads)
 * [Standard C++ threads](Standard-CPP-threads)
