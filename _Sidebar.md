@@ -13,6 +13,7 @@
 # Feature Examples
 
 1. [General Features](General-Features)
+1. [Tracing Features](Tracing-Features)
 1. [Device Features](Device-Features)
 
 # Policy Examples
