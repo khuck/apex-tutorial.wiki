@@ -32,11 +32,11 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 # Feature Examples
 
-1. [General Features](General-Features)
-1. [Tracing Features](Tracing-Features)
-1. [Device Features](Device-Features)
+* [General Features](General-Features)
+* [Tracing Features](Tracing-Features)
+* [Device Features](Device-Features)
 
 # Policy Examples
 
-1. [OpenMP Tuning](OpenMP-Tuning)
-1. [Kokkos Tuning](Kokkos-Tuning)
+* [OpenMP Tuning](OpenMP-Tuning)
+* [Kokkos Tuning](Kokkos-Tuning)
