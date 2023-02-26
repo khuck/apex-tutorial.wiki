@@ -372,3 +372,5 @@ done.
 ```
 ![DOT task graph of MPI example](figures/mpi_lulesh.dot.svg)
 
+As shown in the output, APEX will wrap and measure the MPI communication routines, capturing time spent in the calls as well as the total bytes transferred. In the DOT figure, we see boxes are shaded by either time (blue) or bytes transmitted (red).
+
