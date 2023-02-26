@@ -2,13 +2,13 @@
 
 # Programming Model Examples
 
-1. [C-POSIX-threads](C-POSIX-threads)
-1. [Standard-CPP-threads](Standard-CPP-threads)
-1. [OpenMP-Examples](OpenMP-Examples)
-1. [OpenMP-Target-Offload](OpenMP-Target-Offload)
-1. [MPI-and-OpenMP-Example](MPI-and-OpenMP-Example)
-1. [HIP-Example](HIP-Example)
-1. [Kokkos-Example](Kokkos-Example)
+1. [C POSIX threads](C-POSIX-threads)
+1. [Standard CPP threads](Standard-CPP-threads)
+1. [OpenMP Examples](OpenMP-Examples)
+1. [OpenMP Target Offload](OpenMP-Target-Offload)
+1. [MPI and OpenMP Example](MPI-and-OpenMP-Example)
+1. [HIP Example](HIP-Example)
+1. [Kokkos Example](Kokkos-Example)
 
 # Feature Examples
 
