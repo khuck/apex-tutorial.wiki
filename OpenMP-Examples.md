@@ -15,6 +15,14 @@ Any of the following examples can be used with the following instructions:
 
 ## Running the simple example
 
+As described in [C POSIX Pthreads](C-POSIX-threads) and [Standard C++ threads](Standard-CPP-threads), APEX provides the `apex_exec` wrapper script to preload the APEX measurement library and set appropriate environment variables. There are three options that are relevant to OpenMP support:
+
+```
+    --apex:ompt                   enable OpenMP profiling (requires runtime support)
+    --apex:ompt_simple            only enable OpenMP Tools required events
+    --apex:ompt_details           enable all OpenMP Tools events
+```
+
 ## Running the simple example with APEX
 
 ## Running the simple example with APEX and OMPT support
