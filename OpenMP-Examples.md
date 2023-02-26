@@ -213,5 +213,80 @@ done.
 
 ## Running the simple example with APEX and OMPT simple
 
+```
+kehuck1@uan01:~/src/apex-tutorial> apex_exec --apex:ompt --apex:ompt_simple --apex:tasktree ./build/bin/ompt_reduction
+  ___  ______ _______   __
+ / _ \ | ___ \  ___\ \ / /
+/ /_\ \| |_/ / |__  \ V /
+|  _  ||  __/|  __| /   \
+| | | || |   | |___/ /^\ \
+\_| |_/\_|   \____/\/   \/
+APEX Version: v2.6.1-7e20f7fa-develop
+Built on: 18:48:48 Feb 23 2023 (RelWithDebInfo)
+C++ Language Standard version : 201402
+Clang Compiler version : AMD Clang 14.0.0 (https://github.com/RadeonOpenCompute/llvm-project roc-5.0.2 22065 030a405a181176f1a7749819092f4ef8ea5f0758)
+----- START LOGGING OF TOOL REGISTRATION -----
+Search for OMP tool in current address space... Success.
+Tool was started and is using the OMPT interface.
+----- END LOGGING OF TOOL REGISTRATION -----
+Final result= 656700.000000
+
+Start Date/Time: 26/02/2023 22:42:41
+Elapsed time: 0.0145053 seconds
+Total processes detected: 1
+HW Threads detected on rank 0: 256
+Worker Threads observed on rank 0: 4
+Available CPU time on rank 0: 0.0580211 seconds
+Available CPU time on all ranks: 0.0580211 seconds
+
+Counter                                              :  #samp |   mean  |  max
+--------------------------------------------------------------------------------
+                               1 Minute Load average :      1     1.68     1.68
+                                      status:Threads :      1     2.00     2.00
+                                    status:VmData kB :      1 4.16e+05 4.16e+05
+                                     status:VmExe kB :      1     8.00     8.00
+                                     status:VmHWM kB :      1 4.30e+04 4.30e+04
+                                     status:VmLck kB :      1     0.00     0.00
+                                     status:VmLib kB :      1 1.81e+05 1.81e+05
+                                     status:VmPTE kB :      1   492.00   492.00
+                                    status:VmPeak kB :      1 8.56e+05 8.56e+05
+                                     status:VmPin kB :      1     0.00     0.00
+                                     status:VmRSS kB :      1 4.30e+04 4.30e+04
+                                    status:VmSize kB :      1 7.90e+05 7.90e+05
+                                     status:VmStk kB :      1   160.00   160.00
+                                    status:VmSwap kB :      1     0.00     0.00
+                   status:nonvoluntary_ctxt_switches :      1     1.00     1.00
+                      status:voluntary_ctxt_switches :      1     8.00     8.00
+--------------------------------------------------------------------------------
+
+CPU Timers                                           : #calls|   mean |   total
+--------------------------------------------------------------------------------
+                                           APEX MAIN :      1     0.01     0.01
+        int apex_preload_main(int, char **, char **) :      1     0.01     0.01
+               OpenMP Parallel Region: main:0x201a3d :      1     0.00     0.00
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+                                        Total timers : 2
+Writing: .//apex_tasktree.csv
+kehuck1@uan01:~/src/apex-tutorial> apex-treesummary.py --ascii --dot
+Reading tasktree...
+Read 3 rows
+Found 0 ranks, with max graph node index of 2 and depth of 2
+building common tree...
+Rank 0 ...
+1-> 0.015 - 100.000% [1] {min=0.015, max=0.015, mean=0.015, threads=1} APEX MAIN
+1 |-> 0.014 - 99.360% [1] {min=0.014, max=0.014, mean=0.014, threads=1} int apex_preload_main(int, char **, char **)
+1 | |-> 0.001 - 4.757% [1] {min=0.001, max=0.001, mean=0.001, threads=1} OpenMP Parallel Region: main:0x201a3d
+4 total graph nodes
+
+Task tree also written to tasktree.txt.
+Computing new stats...
+Building dot file
+done.
+```
+![DOT task graph of ompt_reduction ompt_simple example](figures/ompt_reduction_simple.dot.svg)
+
 ## APEX and tracing OpenMP
 
