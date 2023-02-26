@@ -571,9 +571,9 @@ After opening the trace you should see all threads from the execution, and when 
 
 ## `pthread_c` example with APEX instrumentation
 
-While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation (see Reference Manual, C API)[http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/apex_8h.html]. In the meantime, let's look at the source code for the `apex_pthread_c` program to see what has been added:
+While APEX can extract a lot of information about the program, there are several blind spots. For example, the `doWork()` function is not measured. APEX provides an API for instrumentation [see Reference Manual, C API](http://www.nic.uoregon.edu/~khuck/apex_docs/doc/html/apex_8h.html). In the meantime, let's look at the source code for the `apex_pthread_c` program to see what has been added:
 
-[apex_pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/pthread.c)
+[apex_pthread.c](https://github.com/khuck/apex-tutorial/blob/main/src/C/pthread/apex_pthread.c)
 
 Running this example without `apex_exec` will provide some useful information, since APEX is linked into the executable:
 
