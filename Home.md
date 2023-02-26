@@ -25,6 +25,6 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 ## Kokkos
 
-* [Kokkos Example]()
-* [Kokkos Kernels]()
-* [Kokkos Tuning Example]()
+* [Kokkos Example](Kokkos-Example)
+* [Kokkos Kernels](Kokkos-Kernels)
+* [Kokkos Tuning Example](Kokkos-Tuning-Example)
