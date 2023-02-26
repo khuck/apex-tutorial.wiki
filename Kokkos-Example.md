@@ -23,7 +23,7 @@ The `apex_exec` wrapper script has several options for supporting HIP programs:
 To enable basic HIP support, use the `--apex:kokkos` flag:
 
 ```
-[khuck@gilgamesh apex-tutorial]$ apex_exec --apex:kokkos --apex:tasktree ./build/bin/kokkos_lulesh_2.0 
+[khuck@gilgamesh apex-tutorial]$ apex_exec --apex:kokkos --apex:tasktree ./build/bin/kokkos_lulesh_2.0
   ___  ______ _______   __
  / _ \ | ___ \  ___\ \ / /
 / /_\ \| |_/ / |__  \ V /
@@ -53,11 +53,11 @@ To write an output file for VisIt, use -v
 See help (-h) for more options
 
 BuildList
-Run completed:  
-   Problem size        =  30 
-   MPI tasks           =  1 
-   Iteration count     =  35 
-   Final Origin Energy = 1.169999e+07 
+Run completed:
+   Problem size        =  30
+   MPI tasks           =  1
+   Iteration count     =  35
+   Final Origin Energy = 1.169999e+07
    Testing Plane 0 of Energy Array on rank 0:
         MaxAbsDiff   = 0.000000e+00
         TotalAbsDiff = 0.000000e+00
@@ -79,85 +79,85 @@ Available CPU time on all ranks: 0.48768 seconds
 
 Counter                                              :  #samp |   mean  |  max
 --------------------------------------------------------------------------------
-                                      status:Threads :      1     2.00     2.00 
-                                    status:VmData kB :      1 4.16e+05 4.16e+05 
-                                     status:VmExe kB :      1  1540.00  1540.00 
-                                     status:VmHWM kB :      1 4.25e+04 4.25e+04 
-                                     status:VmLck kB :      1     0.00     0.00 
-                                     status:VmLib kB :      1 1.36e+05 1.36e+05 
-                                     status:VmPTE kB :      1   376.00   376.00 
-                                    status:VmPeak kB :      1 7.51e+05 7.51e+05 
-                                     status:VmPin kB :      1     0.00     0.00 
-                                     status:VmRSS kB :      1 4.25e+04 4.25e+04 
-                                    status:VmSize kB :      1 6.86e+05 6.86e+05 
-                                     status:VmStk kB :      1   136.00   136.00 
-                                    status:VmSwap kB :      1     0.00     0.00 
-                   status:nonvoluntary_ctxt_switches :      1    27.00    27.00 
-                      status:voluntary_ctxt_switches :      1    28.00    28.00 
+                                      status:Threads :      1     2.00     2.00
+                                    status:VmData kB :      1 4.16e+05 4.16e+05
+                                     status:VmExe kB :      1  1540.00  1540.00
+                                     status:VmHWM kB :      1 4.25e+04 4.25e+04
+                                     status:VmLck kB :      1     0.00     0.00
+                                     status:VmLib kB :      1 1.36e+05 1.36e+05
+                                     status:VmPTE kB :      1   376.00   376.00
+                                    status:VmPeak kB :      1 7.51e+05 7.51e+05
+                                     status:VmPin kB :      1     0.00     0.00
+                                     status:VmRSS kB :      1 4.25e+04 4.25e+04
+                                    status:VmSize kB :      1 6.86e+05 6.86e+05
+                                     status:VmStk kB :      1   136.00   136.00
+                                    status:VmSwap kB :      1     0.00     0.00
+                   status:nonvoluntary_ctxt_switches :      1    27.00    27.00
+                      status:voluntary_ctxt_switches :      1    28.00    28.00
 --------------------------------------------------------------------------------
 
 CPU Timers                                           : #calls|   mean |   total
 --------------------------------------------------------------------------------
-                                           APEX MAIN :      1     0.49     0.49 
-        int apex_preload_main(int, char **, char **) :      1     0.49     0.49 
-Kokkos::parallel_for [HIP, Dev:0] CalcEnergyForElems :   1225     0.00     0.04 
- Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems A :   1225     0.00     0.04 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL29CalcCouran… :    385     0.00     0.02 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL27CalcHydroC… :    385     0.00     0.02 
-Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQReg… :    385     0.00     0.02 
- Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems F :    385     0.00     0.01 
-Kokkos::parallel_for [HIP, Dev:0] CalcSoundSpeedFor… :    385     0.00     0.01 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL28CalcHourgl… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL20CalcLagran… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :    351     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL31ApplyMater… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL23CalcVolume… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL13CalcQForEl… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcPositionForNo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcVelocityForNo… :     35     0.00     0.00 
-              Kokkos deep copy: Host _mirror -> HIP  :     23     0.00     0.00 
-              Kokkos deep copy: HIP  -> Host _mirror :     12     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :    352     0.00     0.00 
- Kokkos::parallel_for [HIP, Dev:0] CalcForceForNodes :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQGra… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] InitStressTermsFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcKinematicsFor… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] UpdateVolumesForE… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcAccelerationF… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00 
-               Kokkos deep copy: Host Scalar -> HIP  :     13     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-… :      2     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :     29     0.00     0.00 
-Kokkos deep copy: Host nodeElemCornerList_mirror ->… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos deep copy: Host m_nodeElemStart_mirror -> HI… :      1     0.00     0.00 
-Kokkos deep copy: Host regElemlist::entries_mirror … :      1     0.00     0.00 
-Kokkos deep copy: Host regElemlist::row_map_mirror … :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      2     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
+                                           APEX MAIN :      1     0.49     0.49
+        int apex_preload_main(int, char **, char **) :      1     0.49     0.49
+Kokkos::parallel_for [HIP, Dev:0] CalcEnergyForElems :   1225     0.00     0.04
+ Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems A :   1225     0.00     0.04
+Kokkos::parallel_reduce [HIP, Dev:0] ZL29CalcCouran… :    385     0.00     0.02
+Kokkos::parallel_reduce [HIP, Dev:0] ZL27CalcHydroC… :    385     0.00     0.02
+Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQReg… :    385     0.00     0.02
+ Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems F :    385     0.00     0.01
+Kokkos::parallel_for [HIP, Dev:0] CalcSoundSpeedFor… :    385     0.00     0.01
+Kokkos::parallel_reduce [HIP, Dev:0] ZL28CalcHourgl… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL20CalcLagran… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :    351     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL31ApplyMater… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL23CalcVolume… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL13CalcQForEl… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcPositionForNo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcVelocityForNo… :     35     0.00     0.00
+              Kokkos deep copy: Host _mirror -> HIP  :     23     0.00     0.00
+              Kokkos deep copy: HIP  -> Host _mirror :     12     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :    352     0.00     0.00
+ Kokkos::parallel_for [HIP, Dev:0] CalcForceForNodes :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQGra… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] InitStressTermsFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcKinematicsFor… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] UpdateVolumesForE… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcAccelerationF… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00
+               Kokkos deep copy: Host Scalar -> HIP  :     13     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-… :      2     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :     29     0.00     0.00
+Kokkos deep copy: Host nodeElemCornerList_mirror ->… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos deep copy: Host m_nodeElemStart_mirror -> HI… :      1     0.00     0.00
+Kokkos deep copy: Host regElemlist::entries_mirror … :      1     0.00     0.00
+Kokkos deep copy: Host regElemlist::row_map_mirror … :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      2     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
 --------------------------------------------------------------------------------
 
 
@@ -193,7 +193,7 @@ Rank 0 ...
 1 | |-> 0.001 - 0.200% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] ApplyAccelerationBoundaryConditionsForNodes B
 1 | |-> 0.001 - 0.196% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] ApplyAccelerationBoundaryConditionsForNodes C
 1 | |-> 0.001 - 0.194% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcVelocityForNodes
-1 | |-> 0.001 - 0.187% [23] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host _mirror -> HIP 
+1 | |-> 0.001 - 0.187% [23] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host _mirror -> HIP
 1 | |-> 0.001 - 0.154% [12] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: HIP  -> Host _mirror
 1 | |-> 0.001 - 0.142% [352] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::initialization [] via memset
 1 | |-> 0.001 - 0.129% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcForceForNodes
@@ -204,7 +204,7 @@ Rank 0 ...
 1 | |-> 0.001 - 0.117% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialPropertiesForElems A
 1 | |-> 0.001 - 0.116% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcAccelerationForNodes
 1 | |-> 0.001 - 0.115% [35] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassForceForElems A
-1 | |-> 0.001 - 0.111% [13] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host Scalar -> HIP 
+1 | |-> 0.001 - 0.111% [13] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host Scalar -> HIP
 1 | | |-> 0.000 - 0.062% [2] {min=0.000, max=0.000, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-1D
 1 | |-> 0.000 - 0.032% [29] {min=0.000, max=0.000, mean=0.000, threads=1} Kokkos::parallel_for [OpenMP] Kokkos::View::initialization [_mirror] via memset
 1 | |-> 0.000 - 0.021% [1] {min=0.000, max=0.000, mean=0.000, threads=1} Kokkos deep copy: Host nodeElemCornerList_mirror -> HIP nodeElemCornerList
@@ -237,14 +237,14 @@ Computing new stats...
 Building dot file
 done.
 ```
-![DOT task graph of MPI example](figures/kokkos.dot.svg)
+![DOT task graph of Kokkos example](figures/kokkos.dot.svg)
 
 The `--apex:kokkos_fence` flag will tell the Kokkos runtime to not return from any calls until all asynchronous requests are complete. This option can help with some profiling situations.
 
 If the Kokkos runtime is configured to target GPU devices, the `--apex:hip` and related options will capture the device activity, as well as API calls.
 
 ```
-[khuck@gilgamesh apex-tutorial]$ apex_exec --apex:kokkos --apex:hip --apex:tasktree ./build/bin/kokkos_lulesh_2.0 
+[khuck@gilgamesh apex-tutorial]$ apex_exec --apex:kokkos --apex:hip --apex:tasktree ./build/bin/kokkos_lulesh_2.0
   ___  ______ _______   __
  / _ \ | ___ \  ___\ \ / /
 / /_\ \| |_/ / |__  \ V /
@@ -274,11 +274,11 @@ To write an output file for VisIt, use -v
 See help (-h) for more options
 
 BuildList
-Run completed:  
-   Problem size        =  30 
-   MPI tasks           =  1 
-   Iteration count     =  35 
-   Final Origin Energy = 1.169999e+07 
+Run completed:
+   Problem size        =  30
+   MPI tasks           =  1
+   Iteration count     =  35
+   Final Origin Energy = 1.169999e+07
    Testing Plane 0 of Energy Array on rank 0:
         MaxAbsDiff   = 0.000000e+00
         TotalAbsDiff = 0.000000e+00
@@ -300,154 +300,154 @@ Available CPU time on all ranks: 1.14632 seconds
 
 Counter                                              :  #samp |   mean  |  max
 --------------------------------------------------------------------------------
-                     GPU: Bytes Allocated: hipMalloc :    539 2.63e+05 1.56e+07 
-                           GPU: Bytes Freed: hipFree :    533 2.63e+05 1.56e+07 
-                         GPU: CopyDeviceToHost Bytes :    957     0.00     0.00 
-                         GPU: CopyHostToDevice Bytes :   5649     0.00     0.00 
-                               GPU: FillBuffer Bytes :    546     0.00     0.00 
-            GPU: Host Bytes Allocated: hipHostMalloc :      3 5.27e+05 1.02e+06 
-                 GPU: Total Bytes Occupied on Device :   1072 2.49e+07 3.23e+07 
-                   GPU: Total Bytes Occupied on Host :      3 8.87e+05 1.58e+06 
-                             Memory: Bytes Allocated :      3 5.27e+05 1.02e+06 
-                        Memory: Total Bytes Occupied :      3 4.66e+06 1.11e+07 
-                                      status:Threads :      1     2.00     2.00 
-                                    status:VmData kB :      1 4.16e+05 4.16e+05 
-                                     status:VmExe kB :      1  1540.00  1540.00 
-                                     status:VmHWM kB :      1 4.18e+04 4.18e+04 
-                                     status:VmLck kB :      1     0.00     0.00 
-                                     status:VmLib kB :      1 1.36e+05 1.36e+05 
-                                     status:VmPTE kB :      1   360.00   360.00 
-                                    status:VmPeak kB :      1 7.51e+05 7.51e+05 
-                                     status:VmPin kB :      1     0.00     0.00 
-                                     status:VmRSS kB :      1 4.18e+04 4.18e+04 
-                                    status:VmSize kB :      1 6.86e+05 6.86e+05 
-                                     status:VmStk kB :      1   136.00   136.00 
-                                    status:VmSwap kB :      1     0.00     0.00 
-                   status:nonvoluntary_ctxt_switches :      1     2.00     2.00 
-                      status:voluntary_ctxt_switches :      1    31.00    31.00 
+                     GPU: Bytes Allocated: hipMalloc :    539 2.63e+05 1.56e+07
+                           GPU: Bytes Freed: hipFree :    533 2.63e+05 1.56e+07
+                         GPU: CopyDeviceToHost Bytes :    957     0.00     0.00
+                         GPU: CopyHostToDevice Bytes :   5649     0.00     0.00
+                               GPU: FillBuffer Bytes :    546     0.00     0.00
+            GPU: Host Bytes Allocated: hipHostMalloc :      3 5.27e+05 1.02e+06
+                 GPU: Total Bytes Occupied on Device :   1072 2.49e+07 3.23e+07
+                   GPU: Total Bytes Occupied on Host :      3 8.87e+05 1.58e+06
+                             Memory: Bytes Allocated :      3 5.27e+05 1.02e+06
+                        Memory: Total Bytes Occupied :      3 4.66e+06 1.11e+07
+                                      status:Threads :      1     2.00     2.00
+                                    status:VmData kB :      1 4.16e+05 4.16e+05
+                                     status:VmExe kB :      1  1540.00  1540.00
+                                     status:VmHWM kB :      1 4.18e+04 4.18e+04
+                                     status:VmLck kB :      1     0.00     0.00
+                                     status:VmLib kB :      1 1.36e+05 1.36e+05
+                                     status:VmPTE kB :      1   360.00   360.00
+                                    status:VmPeak kB :      1 7.51e+05 7.51e+05
+                                     status:VmPin kB :      1     0.00     0.00
+                                     status:VmRSS kB :      1 4.18e+04 4.18e+04
+                                    status:VmSize kB :      1 6.86e+05 6.86e+05
+                                     status:VmStk kB :      1   136.00   136.00
+                                    status:VmSwap kB :      1     0.00     0.00
+                   status:nonvoluntary_ctxt_switches :      1     2.00     2.00
+                      status:voluntary_ctxt_switches :      1    31.00    31.00
 --------------------------------------------------------------------------------
 
 GPU Timers                                           : #calls|   mean |  total
 --------------------------------------------------------------------------------
-                               GPU: CopyDeviceToHost :    957     0.00     0.03 
-                               GPU: CopyHostToDevice :   5649     0.00     0.03 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :   1225     0.00     0.01 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :   1225     0.00     0.01 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01 
-                                     GPU: FillBuffer :    546     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00 
-GPU: desul::(anonymous namespace)::init_lock_arrays… :      1     0.00     0.00 
-GPU: Kokkos::(anonymous namespace)::init_lock_array… :      1     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :      1     0.00     0.00 
-GPU: void Kokkos::Experimental::Impl::hip_parallel_… :      1     0.00     0.00 
+                               GPU: CopyDeviceToHost :    957     0.00     0.03
+                               GPU: CopyHostToDevice :   5649     0.00     0.03
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :   1225     0.00     0.01
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :   1225     0.00     0.01
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.01
+                                     GPU: FillBuffer :    546     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :    385     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :     35     0.00     0.00
+GPU: desul::(anonymous namespace)::init_lock_arrays… :      1     0.00     0.00
+GPU: Kokkos::(anonymous namespace)::init_lock_array… :      1     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :      1     0.00     0.00
+GPU: void Kokkos::Experimental::Impl::hip_parallel_… :      1     0.00     0.00
 --------------------------------------------------------------------------------
 
 CPU Timers                                           : #calls|   mean |   total
 --------------------------------------------------------------------------------
-                                           APEX MAIN :      1     0.57     0.57 
-        int apex_preload_main(int, char **, char **) :      1     0.52     0.52 
-                                      hipMemcpyAsync :   6595     0.00     0.26 
-                                 hipEventSynchronize :   5075     0.00     0.07 
-Kokkos::parallel_for [HIP, Dev:0] CalcEnergyForElems :   1225     0.00     0.06 
- Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems A :   1225     0.00     0.05 
-                                     hipLaunchKernel :   5184     0.00     0.04 
-                              hipMemcpyToSymbolAsync :   5075     0.00     0.04 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL29CalcCouran… :    385     0.00     0.03 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL27CalcHydroC… :    385     0.00     0.03 
-Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQReg… :    385     0.00     0.02 
-                                      hipEventRecord :   5075     0.00     0.02 
- Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems F :    385     0.00     0.02 
-Kokkos::parallel_for [HIP, Dev:0] CalcSoundSpeedFor… :    385     0.00     0.02 
-                                hipDeviceSynchronize :    493     0.00     0.01 
-                                hipStreamSynchronize :   1310     0.00     0.00 
-                                             hipFree :    533     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL28CalcHourgl… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL20CalcLagran… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL31ApplyMater… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :    351     0.00     0.00 
-                                hipFuncGetAttributes :     34     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL23CalcVolume… :     35     0.00     0.00 
-Kokkos::parallel_reduce [HIP, Dev:0] ZL13CalcQForEl… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :    352     0.00     0.00 
-                                           hipMalloc :    539     0.00     0.00 
-                                      hipMemsetAsync :    533     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcPositionForNo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-              Kokkos deep copy: Host _mirror -> HIP  :     23     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcVelocityForNo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcKinematicsFor… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] InitStressTermsFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQGra… :     35     0.00     0.00 
- Kokkos::parallel_for [HIP, Dev:0] CalcForceForNodes :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] UpdateVolumesForE… :     35     0.00     0.00 
-                                   hipMemcpyToSymbol :     11     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-              Kokkos deep copy: HIP  -> Host _mirror :     12     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] CalcAccelerationF… :     35     0.00     0.00 
-               Kokkos deep copy: Host Scalar -> HIP  :     13     0.00     0.00 
-                                       hipHostMalloc :      3     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-… :      2     0.00     0.00 
-                                           hipMemset :     13     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :     29     0.00     0.00 
-Kokkos deep copy: Host nodeElemCornerList_mirror ->… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos deep copy: Host regElemlist::entries_mirror … :      1     0.00     0.00 
-Kokkos deep copy: Host m_nodeElemStart_mirror -> HI… :      1     0.00     0.00 
-Kokkos deep copy: Host regElemlist::row_map_mirror … :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      2     0.00     0.00 
-                                   hipGetDeviceCount :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00 
-                              hipGetDeviceProperties :      2     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-                                      hipEventCreate :      1     0.00     0.00 
-                                        hipSetDevice :      1     0.00     0.00 
-Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
-Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00 
+                                           APEX MAIN :      1     0.57     0.57
+        int apex_preload_main(int, char **, char **) :      1     0.52     0.52
+                                      hipMemcpyAsync :   6595     0.00     0.26
+                                 hipEventSynchronize :   5075     0.00     0.07
+Kokkos::parallel_for [HIP, Dev:0] CalcEnergyForElems :   1225     0.00     0.06
+ Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems A :   1225     0.00     0.05
+                                     hipLaunchKernel :   5184     0.00     0.04
+                              hipMemcpyToSymbolAsync :   5075     0.00     0.04
+Kokkos::parallel_reduce [HIP, Dev:0] ZL29CalcCouran… :    385     0.00     0.03
+Kokkos::parallel_reduce [HIP, Dev:0] ZL27CalcHydroC… :    385     0.00     0.03
+Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQReg… :    385     0.00     0.02
+                                      hipEventRecord :   5075     0.00     0.02
+ Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems F :    385     0.00     0.02
+Kokkos::parallel_for [HIP, Dev:0] CalcSoundSpeedFor… :    385     0.00     0.02
+                                hipDeviceSynchronize :    493     0.00     0.01
+                                hipStreamSynchronize :   1310     0.00     0.00
+                                             hipFree :    533     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL28CalcHourgl… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL20CalcLagran… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL31ApplyMater… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :    351     0.00     0.00
+                                hipFuncGetAttributes :     34     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL23CalcVolume… :     35     0.00     0.00
+Kokkos::parallel_reduce [HIP, Dev:0] ZL13CalcQForEl… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :    352     0.00     0.00
+                                           hipMalloc :    539     0.00     0.00
+                                      hipMemsetAsync :    533     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcPositionForNo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+              Kokkos deep copy: Host _mirror -> HIP  :     23     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] IntegrateStressFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcVelocityForNo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyAcceleration… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcKinematicsFor… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] InitStressTermsFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQGra… :     35     0.00     0.00
+ Kokkos::parallel_for [HIP, Dev:0] CalcForceForNodes :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] UpdateVolumesForE… :     35     0.00     0.00
+                                   hipMemcpyToSymbol :     11     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcFBHourglassFo… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+              Kokkos deep copy: HIP  -> Host _mirror :     12     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] CalcAccelerationF… :     35     0.00     0.00
+               Kokkos deep copy: Host Scalar -> HIP  :     13     0.00     0.00
+                                       hipHostMalloc :      3     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-… :      2     0.00     0.00
+                                           hipMemset :     13     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] ApplyMaterialProp… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :     35     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :     29     0.00     0.00
+Kokkos deep copy: Host nodeElemCornerList_mirror ->… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos deep copy: Host regElemlist::entries_mirror … :      1     0.00     0.00
+Kokkos deep copy: Host m_nodeElemStart_mirror -> HI… :      1     0.00     0.00
+Kokkos deep copy: Host regElemlist::row_map_mirror … :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      2     0.00     0.00
+                                   hipGetDeviceCount :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::View::ini… :      1     0.00     0.00
+                              hipGetDeviceProperties :      2     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+                                      hipEventCreate :      1     0.00     0.00
+                                        hipSetDevice :      1     0.00     0.00
+Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewCopy-… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
+Kokkos::parallel_for [OpenMP] Kokkos::View::initial… :      1     0.00     0.00
 --------------------------------------------------------------------------------
 
 
@@ -626,7 +626,7 @@ Rank 0 ...
 1 | | | |-> 0.000 - 0.034% [35] {min=0.000, max=0.000, mean=0.000, threads=4} GPU: void Kokkos::Experimental::Impl::hip_parallel_launch_constant_memory<Kokkos::Impl::ParallelFor<ApplyAccelerationBoundaryConditionsForNodes(Domain&)::{lambda(int)#1}, Kokkos::RangePolicy<Kokkos::Experimental::HIP>, Kokkos::RangePolicy> >()
 1 | | |-> 0.000 - 0.018% [35] {min=0.000, max=0.000, mean=0.000, threads=1} hipEventRecord
 1 | | |-> 0.000 - 0.000% [1] {min=0.000, max=0.000, mean=0.000, threads=1} hipFuncGetAttributes
-1 | |-> 0.001 - 0.252% [23] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host _mirror -> HIP 
+1 | |-> 0.001 - 0.252% [23] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host _mirror -> HIP
 1 | | |-> 0.001 - 0.217% [23] {min=0.001, max=0.001, mean=0.000, threads=1} hipMemcpyAsync
 1 | | | |-> 0.000 - 0.053% [23] {min=0.000, max=0.000, mean=0.000, threads=1} GPU: CopyHostToDevice
 1 | | |-> 0.000 - 0.007% [46] {min=0.000, max=0.000, mean=0.000, threads=1} hipDeviceSynchronize
@@ -746,7 +746,7 @@ Rank 0 ...
 1 | | |-> 0.000 - 0.000% [1] {min=0.000, max=0.000, mean=0.000, threads=1} hipFuncGetAttributes
 1 | |-> 0.001 - 0.152% [5] {min=0.001, max=0.001, mean=0.000, threads=1} hipMemcpyToSymbol
 1 | | |-> 0.000 - 0.002% [5] {min=0.000, max=0.000, mean=0.000, threads=1} GPU: CopyHostToDevice
-1 | |-> 0.001 - 0.134% [13] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host Scalar -> HIP 
+1 | |-> 0.001 - 0.134% [13] {min=0.001, max=0.001, mean=0.000, threads=1} Kokkos deep copy: Host Scalar -> HIP
 1 | | |-> 0.000 - 0.065% [2] {min=0.000, max=0.000, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] Kokkos::ViewFill-1D
 1 | | | |-> 0.000 - 0.041% [1] {min=0.000, max=0.000, mean=0.000, threads=1} hipHostMalloc
 1 | | | |-> 0.000 - 0.010% [3] {min=0.000, max=0.000, mean=0.000, threads=1} hipMemcpyToSymbol
@@ -836,9 +836,9 @@ Task tree also written to tasktree.txt.
 Computing new stats...
 Building dot file
 done.
-[khuck@gilgamesh apex-tutorial]$ dot -Tsvg -O tasktree.dot 
+[khuck@gilgamesh apex-tutorial]$ dot -Tsvg -O tasktree.dot
 ```
-![DOT task graph of MPI example](figures/kokkos_hip.dot.svg)
+![DOT task graph of Kokkos and HIP example](figures/kokkos_hip.dot.svg)
 
 Clearly the graph contains a lot of noisy nodes, so we can prune it by using some of the `apex-treesummary.py` options:
 
@@ -873,7 +873,7 @@ Task tree also written to tasktree.txt.
 Computing new stats...
 Building dot file
 done.
-[khuck@gilgamesh apex-tutorial]$ dot -Tsvg -O tasktree.dot 
+[khuck@gilgamesh apex-tutorial]$ dot -Tsvg -O tasktree.dot
 ```
 ![DOT task graph of reduced Kokkos HIP example](figures/kokkos_hip_reduced.dot.svg)
 
