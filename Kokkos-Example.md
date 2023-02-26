@@ -840,3 +840,40 @@ done.
 ```
 ![DOT task graph of MPI example](figures/kokkos_hip.dot.svg)
 
+Clearly the graph contains a lot of noisy nodes, so we can prune it by using some of the `apex-treesummary.py` options:
+
+```
+[khuck@gilgamesh apex-tutorial]$ apex-treesummary.py --ascii --dot --tlimit 0.01
+Reading tasktree...
+Read 370 rows
+Found 0 ranks, with max graph node index of 369 and depth of 5
+Ignoring any tree nodes with less than 0.01 accumulated time...
+Kept 18 rows
+building common tree...
+Rank 0 ...
+1-> 0.573 - 100.000% [1] {min=0.573, max=0.573, mean=0.573, threads=1} APEX MAIN
+1 |-> 0.524 - 91.403% [1] {min=0.524, max=0.524, mean=0.524, threads=1} int apex_preload_main(int, char **, char **)
+1 | |-> 0.200 - 34.955% [536] {min=0.200, max=0.200, mean=0.000, threads=1} hipMemcpyAsync
+1 | |-> 0.056 - 9.818% [1225] {min=0.056, max=0.056, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcEnergyForElems
+1 | | |-> 0.021 - 3.699% [1225] {min=0.021, max=0.021, mean=0.000, threads=1} hipEventSynchronize
+1 | |-> 0.053 - 9.208% [1225] {min=0.053, max=0.053, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems A
+1 | | |-> 0.018 - 3.113% [1225] {min=0.018, max=0.018, mean=0.000, threads=1} hipEventSynchronize
+1 | |-> 0.030 - 5.185% [385] {min=0.030, max=0.030, mean=0.000, threads=1} Kokkos::parallel_reduce [HIP, Dev:0] ZL29CalcCourantConstraintForElemsR6DomainiidRdEUliR9MinFinderE_
+1 | | |-> 0.016 - 2.877% [385] {min=0.016, max=0.016, mean=0.000, threads=1} hipMemcpyAsync
+1 | | | |-> 0.012 - 2.154% [385] {min=0.012, max=0.012, mean=0.000, threads=4} GPU: CopyDeviceToHost
+1 | |-> 0.029 - 5.054% [385] {min=0.029, max=0.029, mean=0.000, threads=1} Kokkos::parallel_reduce [HIP, Dev:0] ZL27CalcHydroConstraintForElemsR6DomainiidRdEUliR9MinFinderE_
+1 | | |-> 0.017 - 2.973% [385] {min=0.017, max=0.017, mean=0.000, threads=1} hipMemcpyAsync
+1 | | | |-> 0.013 - 2.258% [385] {min=0.013, max=0.013, mean=0.000, threads=4} GPU: CopyDeviceToHost
+1 | |-> 0.022 - 3.806% [385] {min=0.022, max=0.022, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcMonotonicQRegionForElems
+1 | |-> 0.017 - 2.998% [385] {min=0.017, max=0.017, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] EvalEOSForElems F
+1 | |-> 0.016 - 2.798% [385] {min=0.016, max=0.016, mean=0.000, threads=1} Kokkos::parallel_for [HIP, Dev:0] CalcSoundSpeedForElems
+17 total graph nodes
+
+Task tree also written to tasktree.txt.
+Computing new stats...
+Building dot file
+done.
+[khuck@gilgamesh apex-tutorial]$ dot -Tsvg -O tasktree.dot 
+```
+![DOT task graph of reduced Kokkos HIP example](figures/kokkos_hip_reduced.dot.svg)
+
