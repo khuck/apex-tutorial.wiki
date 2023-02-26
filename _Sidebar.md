@@ -13,8 +13,9 @@
 # Feature Examples
 
 1. [General Features](General-Features)
-1. [Tracing Features](Tracing-Features)
-1. [Device Features](Device-Features)
+1. [Device Features](General-Features#device-features)
+1. [Utilities](General-Features#utilities)
+1. [Post-processing Features](General-Features#post-processing-features)
 
 # Policy Examples
 
