@@ -38,5 +38,7 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 # Policy Examples
 
+* [Simple Tuning](Simple-Tuning)
+* [Custom Tuning](Custom-Tuning)
 * [OpenMP Tuning](OpenMP-Tuning)
 * [Kokkos Tuning](Kokkos-Tuning)
