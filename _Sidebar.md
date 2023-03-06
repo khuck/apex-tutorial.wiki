@@ -11,7 +11,7 @@
 1. [CUDA Example](CUDA-Example)
 1. [Kokkos Example](Kokkos-Example)
 
-# Feature Examples
+# APEX Features
 
 1. [General Features](General-Features)
 1. [Data Collection Features](General-Features#common-data-collection-features)

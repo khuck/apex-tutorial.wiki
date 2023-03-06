@@ -34,7 +34,7 @@ To follow along with the tutorial examples, please follow the appropriate links 
 * [Kokkos Example](Kokkos-Example)
 <!-- * [Kokkos Kernels](Kokkos-Kernels) -->
 
-# Feature Examples
+# APEX Features
 
 * [General Features](General-Features)
 * [Data Collection Features](General-Features#common-data-collection-features)
