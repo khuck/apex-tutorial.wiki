@@ -32,7 +32,7 @@ To follow along with the tutorial examples, please follow the appropriate links 
 ## Kokkos
 
 * [Kokkos Example](Kokkos-Example)
-* [Kokkos Kernels](Kokkos-Kernels)
+<!-- * [Kokkos Kernels](Kokkos-Kernels) -->
 
 # Feature Examples
 
@@ -44,5 +44,5 @@ To follow along with the tutorial examples, please follow the appropriate links 
 
 * [Simple Tuning](Simple-Tuning)
 * [Custom Tuning](Custom-Tuning)
-* [OpenMP Tuning](OpenMP-Tuning)
-* [Kokkos Tuning](Kokkos-Tuning)
+<!-- * [OpenMP Tuning](OpenMP-Tuning) -->
+<!-- * [Kokkos Tuning](Kokkos-Tuning) -->
