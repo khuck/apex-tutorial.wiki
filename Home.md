@@ -37,8 +37,10 @@ To follow along with the tutorial examples, please follow the appropriate links 
 # Feature Examples
 
 * [General Features](General-Features)
-* [Tracing Features](Tracing-Features)
-* [Device Features](Device-Features)
+* [Data Collection Features](General-Features#common-data-collection-features)
+* [Device Features](General-Features#device-features)
+* [Utilities](General-Features#utilities)
+* [Post Processing Utilities](General-Features#post-processing-features)
 
 # Policy Examples
 

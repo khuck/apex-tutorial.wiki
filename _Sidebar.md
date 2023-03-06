@@ -14,9 +14,10 @@
 # Feature Examples
 
 1. [General Features](General-Features)
+1. [Data Collection Features](General-Features#common-data-collection-features)
 1. [Device Features](General-Features#device-features)
 1. [Utilities](General-Features#utilities)
-1. [Post-processing Features](General-Features#post-processing-features)
+1. [Post Processing Utilities](General-Features#post-processing-features)
 
 # Policy Examples
 
