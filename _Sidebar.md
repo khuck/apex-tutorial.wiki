@@ -22,6 +22,6 @@
 # Policy Examples
 
 1. [Simple Tuning](Simple-Tuning)
-1. [Custom Tuning](Custom-Tuning)
+1. [Mixed Type Tuning](Mixed-Type-Tuning)
 1. [OpenMP Tuning](OpenMP-Tuning)
 1. [Kokkos Tuning](Kokkos-Tuning)
