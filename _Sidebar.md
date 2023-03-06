@@ -8,6 +8,7 @@
 1. [OpenMP Target Offload](OpenMP-Target-Offload)
 1. [MPI and OpenMP Example](MPI-and-OpenMP-Example)
 1. [HIP Example](HIP-Example)
+1. [CUDA Example](CUDA-Example)
 1. [Kokkos Example](Kokkos-Example)
 
 # Feature Examples
@@ -19,5 +20,7 @@
 
 # Policy Examples
 
+1. [Simple Tuning](Simple-Tuning)
+1. [Custom Tuning](Custom-Tuning)
 1. [OpenMP Tuning](OpenMP-Tuning)
 1. [Kokkos Tuning](Kokkos-Tuning)
